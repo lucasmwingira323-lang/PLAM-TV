@@ -1,1 +1,470 @@
 
+<!DOCTYPE html>
+<html lang="sw">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#080d18">
+<title>PLAM TV</title>
+
+<style>
+:root{
+ --bg:#080d18;
+ --panel:#111b2c;
+ --green:#00c878;
+ --white:#ffffff;
+ --muted:#a6b1c2;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:var(--bg);
+ color:white;
+ font-family:Arial,sans-serif;
+}
+header{
+ background:#101a2a;
+ padding:17px 5%;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ position:sticky;
+ top:0;
+ z-index:10;
+}
+.logo{
+ font-size:25px;
+ font-weight:bold;
+ color:var(--green);
+}
+.logo span{color:white}
+nav{
+ display:flex;
+ gap:20px;
+}
+nav button{
+ background:none;
+ border:0;
+ color:white;
+ font-size:14px;
+ cursor:pointer;
+}
+nav button:hover{color:var(--green)}
+.account{
+ background:var(--green);
+ border:0;
+ color:#001c12;
+ padding:10px 17px;
+ border-radius:6px;
+ font-weight:bold;
+ cursor:pointer;
+}
+.hero{
+ min-height:330px;
+ padding:70px 7%;
+ background:
+ linear-gradient(90deg,#080d18 20%,rgba(8,13,24,.65)),
+ linear-gradient(0deg,#080d18,transparent),
+ url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1400');
+ background-size:cover;
+ background-position:center;
+}
+.hero h1{
+ font-size:42px;
+ margin:0 0 15px;
+}
+.hero p{
+ color:#d0d6df;
+ max-width:450px;
+ line-height:1.6;
+}
+.primary{
+ background:var(--green);
+ color:#002616;
+ border:0;
+ padding:13px 23px;
+ border-radius:5px;
+ font-weight:bold;
+ cursor:pointer;
+}
+.secondary{
+ background:#28364b;
+ color:white;
+ border:0;
+ padding:13px 23px;
+ border-radius:5px;
+ cursor:pointer;
+}
+section{padding:25px 5%}
+.section-title{
+ font-size:21px;
+ margin-bottom:18px;
+}
+.categories{
+ display:flex;
+ gap:12px;
+ overflow-x:auto;
+ padding-bottom:10px;
+}
+.category{
+ min-width:110px;
+ background:var(--panel);
+ border:1px solid #29374b;
+ color:white;
+ padding:14px;
+ border-radius:8px;
+ cursor:pointer;
+}
+.category:hover{
+ border-color:var(--green);
+}
+.grid{
+ display:grid;
+ grid-template-columns:repeat(auto-fill,minmax(155px,1fr));
+ gap:17px;
+}
+.card{
+ background:var(--panel);
+ border-radius:9px;
+ overflow:hidden;
+ cursor:pointer;
+ transition:.2s;
+}
+.card:hover{transform:translateY(-4px)}
+.card img{
+ width:100%;
+ height:180px;
+ object-fit:cover;
+ display:block;
+}
+.card-info{padding:12px}
+.card-info h3{
+ font-size:15px;
+ margin:0 0 7px;
+}
+.card-info p{
+ font-size:12px;
+ color:var(--muted);
+ margin:0;
+}
+.tag{
+ color:var(--green);
+ font-size:11px;
+ margin-top:8px;
+ display:block;
+}
+.player{
+ display:none;
+ position:fixed;
+ inset:0;
+ z-index:30;
+ background:#000e;
+ align-items:center;
+ justify-content:center;
+ padding:15px;
+}
+.player-box{
+ background:#111b2c;
+ width:100%;
+ max-width:850px;
+ padding:15px;
+ border-radius:10px;
+}
+.player video{
+ width:100%;
+ background:black;
+ max-height:65vh;
+}
+.close{
+ float:right;
+ background:#d32f2f;
+ color:white;
+ border:0;
+ padding:9px 15px;
+ cursor:pointer;
+}
+#search{
+ background:#202c40;
+ color:white;
+ border:1px solid #34435a;
+ padding:12px;
+ border-radius:7px;
+ width:100%;
+ max-width:350px;
+}
+.login{
+ display:none;
+ position:fixed;
+ inset:0;
+ z-index:40;
+ background:#000d;
+ align-items:center;
+ justify-content:center;
+ padding:15px;
+}
+.login-box{
+ background:var(--panel);
+ width:100%;
+ max-width:380px;
+ padding:25px;
+ border-radius:12px;
+}
+.login-box input{
+ width:100%;
+ padding:13px;
+ margin:8px 0;
+ background:#202c40;
+ border:1px solid #34435a;
+ border-radius:6px;
+ color:white;
+}
+footer{
+ background:#101a2a;
+ padding:30px 5%;
+ text-align:center;
+ color:var(--muted);
+ margin-top:40px;
+}
+@media(max-width:650px){
+ header{flex-wrap:wrap;gap:15px}
+ nav{
+  order:3;
+  width:100%;
+  overflow-x:auto;
+  padding:8px 0;
+ }
+ nav button{white-space:nowrap}
+ .hero{min-height:280px;padding:50px 6%}
+ .hero h1{font-size:32px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .card img{height:155px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">PLAM <span>TV 📺</span></div>
+
+ <nav>
+  <button onclick="showSection('home')">Home</button>
+  <button onclick="showSection('live')">Live TV</button>
+  <button onclick="showSection('movies')">Movies</button>
+  <button onclick="showSection('series')">Series</button>
+  <button onclick="showSection('sports')">Sports</button>
+ </nav>
+
+ <button class="account" onclick="openLogin()">LOGIN</button>
+</header>
+
+<div id="home">
+
+<div class="hero">
+ <h1>WELCOME TO PLAM TV</h1>
+ <p>
+ Burudani yako inaanzia hapa.
+ Tazama maudhui mbalimbali kupitia jukwaa la PLAM TV.
+ </p>
+ <button class="primary" onclick="showSection('movies')">
+ EXPLORE NOW ▶
+ </button>
+ <button class="secondary" onclick="showSection('live')">
+ LIVE TV
+ </button>
+</div>
+
+<section>
+ <h2 class="section-title">Explore Categories</h2>
+ <div class="categories">
+  <button class="category" onclick="showSection('live')">📡 Live TV</button>
+  <button class="category" onclick="showSection('movies')">🎬 Movies</button>
+  <button class="category" onclick="showSection('series')">📺 Series</button>
+  <button class="category" onclick="showSection('sports')">⚽ Sports</button>
+  <button class="category" onclick="showSection('music')">🎵 Music</button>
+ </div>
+</section>
+
+<section>
+ <h2 class="section-title">Featured Content</h2>
+ <div class="grid" id="featured"></div>
+</section>
+
+</div>
+
+<section id="live" style="display:none">
+ <h2 class="section-title">📡 Live TV</h2>
+ <p style="color:#a6b1c2">Live television channels zitapatikana hapa baada ya kuongeza stream links zenye ruhusa.</p>
+ <div class="grid" id="liveGrid"></div>
+</section>
+
+<section id="movies" style="display:none">
+ <h2 class="section-title">🎬 Movies</h2>
+ <div class="grid" id="moviesGrid"></div>
+</section>
+
+<section id="series" style="display:none">
+ <h2 class="section-title">📺 Series</h2>
+ <div class="grid" id="seriesGrid"></div>
+</section>
+
+<section id="sports" style="display:none">
+ <h2 class="section-title">⚽ Sports</h2>
+ <div class="grid" id="sportsGrid"></div>
+</section>
+
+<section id="music" style="display:none">
+ <h2 class="section-title">🎵 Music</h2>
+ <p style="color:#a6b1c2">Music content itaongezwa hapa.</p>
+</section>
+
+<section>
+ <h2 class="section-title">Search PLAM TV</h2>
+ <input id="search" placeholder="Tafuta maudhui..." oninput="searchContent()">
+ <div class="grid" id="searchResults" style="margin-top:20px"></div>
+</section>
+
+<div class="player" id="player">
+ <div class="player-box">
+  <button class="close" onclick="closePlayer()">CLOSE ✕</button>
+  <h3 id="playerTitle">PLAM TV Player</h3>
+  <video id="video" controls playsinline></video>
+  <p style="color:#a6b1c2;font-size:13px">
+   Tumia video links ambazo una haki ya kusambaza.
+  </p>
+ </div>
+</div>
+
+<div class="login" id="login">
+ <div class="login-box">
+  <button class="close" onclick="closeLogin()">CLOSE ✕</button>
+  <h2>PLAM TV</h2>
+  <p>Login to your account</p>
+  <input type="email" placeholder="Email address">
+  <input type="password" placeholder="Password">
+  <button class="primary" style="width:100%" onclick="alert('Supabase authentication itaunganishwa katika hatua inayofuata.')">
+   LOGIN
+  </button>
+  <p style="color:#a6b1c2;font-size:12px">
+   Huu ni ukurasa wa mwanzo. Usajili na login halisi vitaunganishwa na Supabase.
+  </p>
+ </div>
+</div>
+
+<footer>
+ <div class="logo">PLAM TV 📺</div>
+ <p>Entertainment. Sports. Movies. Live TV.</p>
+ <p>© 2026 PLAM TV. All Rights Reserved.</p>
+</footer>
+
+<script>
+const content = [
+ {
+  name:"Sample Movie 01",
+  type:"movies",
+  image:"https://images.unsplash.com/photo-1440404653325-ab127d49abc1?w=500"
+ },
+ {
+  name:"Sample Movie 02",
+  type:"movies",
+  image:"https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=500"
+ },
+ {
+  name:"Sample Series 01",
+  type:"series",
+  image:"https://images.unsplash.com/photo-1524985069026-dd778a71c7b4?w=500"
+ },
+ {
+  name:"Sports Channel",
+  type:"sports",
+  image:"https://images.unsplash.com/photo-1461896836934-ffe607ba8211?w=500"
+ },
+ {
+  name:"Live Channel 01",
+  type:"live",
+  image:"https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=500"
+ },
+ {
+  name:"Sample Series 02",
+  type:"series",
+  image:"https://images.unsplash.com/photo-1517604931442-7e0c8ed2963c?w=500"
+ }
+];
+
+function makeCard(item){
+ return `
+ <div class="card" onclick="openContent('${item.name}')">
+  <img src="${item.image}" alt="${item.name}">
+  <div class="card-info">
+   <h3>${item.name}</h3>
+   <p>${item.type.toUpperCase()}</p>
+   <span class="tag">PLAM TV</span>
+  </div>
+ </div>`;
+}
+
+function render(){
+ document.getElementById('featured').innerHTML =
+ content.map(makeCard).join('');
+
+ document.getElementById('moviesGrid').innerHTML =
+ content.filter(x=>x.type==='movies').map(makeCard).join('');
+
+ document.getElementById('seriesGrid').innerHTML =
+ content.filter(x=>x.type==='series').map(makeCard).join('');
+
+ document.getElementById('sportsGrid').innerHTML =
+ content.filter(x=>x.type==='sports').map(makeCard).join('');
+
+ document.getElementById('liveGrid').innerHTML =
+ content.filter(x=>x.type==='live').map(makeCard).join('');
+}
+
+function showSection(id){
+ document.getElementById('home').style.display='none';
+
+ ['live','movies','series','sports','music'].forEach(x=>{
+  document.getElementById(x).style.display='none';
+ });
+
+ document.getElementById(id).style.display='block';
+ window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function searchContent(){
+ const value=document.getElementById('search').value.toLowerCase();
+ const results=content.filter(x=>x.name.toLowerCase().includes(value));
+
+ document.getElementById('searchResults').innerHTML =
+ results.map(makeCard).join('');
+}
+
+function openContent(name){
+ document.getElementById('playerTitle').textContent=name;
+ document.getElementById('player').style.display='flex';
+ document.getElementById('video').removeAttribute('src');
+ document.getElementById('video').load();
+}
+
+function closePlayer(){
+ const video=document.getElementById('video');
+ video.pause();
+ video.removeAttribute('src');
+ video.load();
+ document.getElementById('player').style.display='none';
+}
+
+function openLogin(){
+ document.getElementById('login').style.display='flex';
+}
+
+function closeLogin(){
+ document.getElementById('login').style.display='none';
+}
+
+render();
+</script>
+
+</body>
+</html>
+
