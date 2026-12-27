@@ -43,8 +43,7 @@ section{padding:25px 5%}
 .player,.login{display:none;position:fixed;inset:0;z-index:30;background:#000e;align-items:center;justify-content:center;padding:15px;overflow:auto}
 .player-box,.login-box{background:var(--panel);width:100%;max-width:850px;padding:20px;border-radius:10px;max-height:95vh;overflow:auto}
 .login-box{max-width:420px}
-.player video{width:100%;background:black;max-height:65vh}
-.player video::-webkit-media-controls{display:flex}
+.player video{width:100%;background:black;max-height:65vh;display:block}
 .close{float:right;background:#d32f2f;color:white;border:0;padding:9px 15px}
 input,textarea,select{width:100%;padding:12px;margin:7px 0;background:#202c40;border:1px solid #34435a;border-radius:6px;color:white}
 textarea{min-height:80px}
@@ -62,6 +61,10 @@ footer{background:#101a2a;padding:30px 5%;text-align:center;color:var(--muted);m
 .empty{color:var(--muted);padding:15px;background:var(--panel);border-radius:8px}
 .volume-control{display:flex;align-items:center;gap:12px;margin:12px 0}
 .volume-control input{max-width:180px;margin:0}
+.player-actions{display:flex;gap:10px;flex-wrap:wrap;margin:12px 0}
+.play-button{background:var(--green);color:#002616;border:0;border-radius:6px;padding:13px 20px;font-weight:bold}
+.sound-button{background:#28364b;color:white;border:0;border-radius:6px;padding:13px 20px;font-weight:bold}
+#playerError{color:#ffb4ab;line-height:1.6}
 @media(max-width:650px){
 header{flex-wrap:wrap}
 nav{order:3;width:100%}
@@ -236,13 +239,18 @@ nav{order:3;width:100%}
 <button class="close" onclick="closePlayer()">CLOSE ✕</button>
 <h3 id="playerTitle">PLAM TV Player</h3>
 
-<video
-id="video"
+<video id="video"
 controls
 playsinline
-preload="metadata"
-muted="false"
-></video>
+webkit-playsinline
+preload="auto"
+autoplay="false">
+</video>
+
+<div class="player-actions">
+<button class="play-button" onclick="playWithSound()">▶ CHEZA VIDEO NA SAUTI</button>
+<button class="sound-button" onclick="toggleSound()">🔊 WASHA/ZIMA SAUTI</button>
+</div>
 
 <div class="volume-control">
 <label for="volume">🔊 Volume</label>
@@ -251,7 +259,7 @@ muted="false"
 </div>
 
 <p class="muted" id="playerDescription"></p>
-<p class="muted" id="playerError"></p>
+<p id="playerError"></p>
 </div>
 </div>
 
@@ -315,6 +323,7 @@ let channels=[];
 let news=[];
 let categories=[];
 let hlsPlayer=null;
+let currentMediaUrl="";
 
 function el(id){return document.getElementById(id)}
 
@@ -567,65 +576,164 @@ filtered.map(videoCard).join(""):
 });
 }
 
-function preparePlayer(){
+// VIDEO PLAYER - AUDIO FIX
+
+function stopCurrentMedia(){
 const video=el("video");
+
+video.pause();
 
 if(hlsPlayer){
 hlsPlayer.destroy();
 hlsPlayer=null;
 }
 
-video.pause();
 video.removeAttribute("src");
+video.load();
+currentMediaUrl="";
+}
+
+function preparePlayer(){
+stopCurrentMedia();
+
+const video=el("video");
+
 video.muted=false;
 video.defaultMuted=false;
 video.volume=1;
-video.load();
+video.controls=true;
+video.playsInline=true;
 
 el("volume").value=1;
 el("volumeValue").textContent="100%";
 el("playerError").textContent="";
 }
 
+function showPlayerError(text){
+el("playerError").textContent=text;
+}
+
 function startMedia(url){
 const video=el("video");
-const isHls=/\.m3u8($|\?)/i.test(url);
+currentMediaUrl=url;
 
 video.muted=false;
 video.defaultMuted=false;
 video.volume=Number(el("volume").value||1);
 
-if(isHls){
-if(window.Hls&&Hls.isSupported()){
-hlsPlayer=new Hls();
-hlsPlayer.on(Hls.Events.ERROR,(event,data)=>{
-if(data.fatal){
-el("playerError").textContent="Tatizo la kucheza Live/Video. Angalia stream URL.";
-}
-});
-hlsPlayer.loadSource(url);
-hlsPlayer.attachMedia(video);
-}else if(video.canPlayType("application/vnd.apple.mpegurl")){
-video.src=url;
-}else{
-el("playerError").textContent="Kifaa hiki hakiwezi kucheza HLS stream hii.";
-}
-}else{
-video.src=url;
-}
-
 video.onerror=()=>{
-el("playerError").textContent=
-"Video haikuweza kuchezwa. Hakikisha URL ni sahihi na faili lina sauti/video.";
+const code=video.error?.code;
+
+let detail="";
+
+if(code===2)detail="Tatizo la mtandao.";
+else if(code===3)detail="Video haikuweza kusimbuliwa.";
+else if(code===4)detail="Video URL au format haitambuliki.";
+
+showPlayerError(
+"Video haikuweza kuchezwa. "+detail+
+" Hakikisha URL ni sahihi na video ina audio track."
+);
 };
 
+video.onloadedmetadata=()=>{
+if(video.audioTracks&&video.audioTracks.length===0){
+showPlayerError("Hakuna audio track inayotambulika kwenye video hii.");
+}
+};
+
+const isHls=/\.m3u8($|\?)/i.test(url);
+
+if(isHls){
+if(window.Hls&&Hls.isSupported()){
+
+hlsPlayer=new Hls({
+enableWorker:true,
+enableAudioTrackSwitching:true,
+startLevel:-1,
+autoStartLoad:true
+});
+
+hlsPlayer.on(Hls.Events.ERROR,(event,data)=>{
+if(data.fatal){
+showPlayerError(
+"HLS error: "+(data.details||"Tatizo la stream.")+
+" Hakikisha stream inaruhusu kucheza video na sauti."
+);
+}
+});
+
+hlsPlayer.on(Hls.Events.MANIFEST_PARSED,()=>{
+showPlayerError("Video imepakiwa. Bonyeza CHEZA VIDEO NA SAUTI.");
+});
+
+hlsPlayer.attachMedia(video);
+hlsPlayer.loadSource(url);
+
+}else if(video.canPlayType("application/vnd.apple.mpegurl")){
+video.src=url;
+video.load();
+
+}else{
+showPlayerError("Kifaa hiki hakiwezi kucheza HLS stream hii.");
+}
+
+}else{
+video.src=url;
+video.load();
+showPlayerError("Video imepakiwa. Bonyeza CHEZA VIDEO NA SAUTI.");
+}
+}
+
+// PLAY BUTTON - USER GESTURE
+
+async function playWithSound(){
+const video=el("video");
+
+if(!currentMediaUrl){
+showPlayerError("Hakuna video iliyochaguliwa.");
+return;
+}
+
+video.muted=false;
+video.defaultMuted=false;
+video.volume=Number(el("volume").value||1);
+
+try{
+await video.play();
+showPlayerError("Video inacheza. Sauti imewashwa.");
+}catch(error){
+console.error("Playback error:",error);
+
+showPlayerError(
+"Imeshindikana kuanza video. Jaribu tena au hakikisha video URL inafanya kazi."
+);
+}
+}
+
+function toggleSound(){
+const video=el("video");
+
+video.muted=!video.muted;
+
+if(video.muted){
+showPlayerError("Sauti imezimwa.");
+}else{
+video.volume=Math.max(Number(el("volume").value||1),0.1);
+el("volume").value=video.volume;
+el("volumeValue").textContent=Math.round(video.volume*100)+"%";
+showPlayerError("Sauti imewashwa.");
+}
 }
 
 function changeVolume(value){
 const video=el("video");
-video.volume=Number(value);
-video.muted=Number(value)===0;
-el("volumeValue").textContent=Math.round(Number(value)*100)+"%";
+const volume=Number(value);
+
+video.volume=volume;
+video.muted=volume===0;
+
+el("volumeValue").textContent=Math.round(volume*100)+"%";
 }
 
 async function playVideo(id){
@@ -647,16 +755,7 @@ startMedia(v.video_url);
 }
 
 function closePlayer(){
-const video=el("video");
-video.pause();
-
-if(hlsPlayer){
-hlsPlayer.destroy();
-hlsPlayer=null;
-}
-
-video.removeAttribute("src");
-video.load();
+stopCurrentMedia();
 el("player").style.display="none";
 }
 
