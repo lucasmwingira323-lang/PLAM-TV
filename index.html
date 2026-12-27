@@ -44,6 +44,7 @@ section{padding:25px 5%}
 .player-box,.login-box{background:var(--panel);width:100%;max-width:850px;padding:20px;border-radius:10px;max-height:95vh;overflow:auto}
 .login-box{max-width:420px}
 .player video{width:100%;background:black;max-height:65vh}
+.player video::-webkit-media-controls{display:flex}
 .close{float:right;background:#d32f2f;color:white;border:0;padding:9px 15px}
 input,textarea,select{width:100%;padding:12px;margin:7px 0;background:#202c40;border:1px solid #34435a;border-radius:6px;color:white}
 textarea{min-height:80px}
@@ -58,6 +59,9 @@ textarea{min-height:80px}
 .hidden{display:none!important}
 footer{background:#101a2a;padding:30px 5%;text-align:center;color:var(--muted);margin-top:40px}
 #status{padding:10px 5%;color:var(--green);font-size:13px}
+.empty{color:var(--muted);padding:15px;background:var(--panel);border-radius:8px}
+.volume-control{display:flex;align-items:center;gap:12px;margin:12px 0}
+.volume-control input{max-width:180px;margin:0}
 @media(max-width:650px){
 header{flex-wrap:wrap}
 nav{order:3;width:100%}
@@ -73,1016 +77,958 @@ nav{order:3;width:100%}
 <body>
 
 <header>
- <div class="logo">PLAM <span>TV 📺</span></div>
- <nav>
-  <button onclick="showSection('home')">Home</button>
-  <button onclick="showSection('live')">Live TV</button>
-  <button onclick="showSection('movies')">Sinema</button>
-  <button onclick="showSection('series')">Series</button>
-  <button onclick="showSection('sports')">Mpira</button>
-  <button onclick="showSection('news')">Habari</button>
-  <button onclick="showSection('music')">Music</button>
-  <button onclick="showSection('channels')">Channels</button>
- </nav>
- <button class="account" id="accountBtn" onclick="openLogin()">LOGIN</button>
+<div class="logo">PLAM <span>TV 📺</span></div>
+<nav>
+<button onclick="showSection('home')">Home</button>
+<button onclick="showSection('live')">Live TV</button>
+<button onclick="showSection('movies')">Sinema</button>
+<button onclick="showSection('series')">Series</button>
+<button onclick="showSection('sports')">Mpira</button>
+<button onclick="showSection('news')">Habari</button>
+<button onclick="showSection('music')">Music</button>
+<button onclick="showSection('channels')">Channels</button>
+</nav>
+<button class="account" id="accountBtn" onclick="openLogin()">LOGIN</button>
 </header>
 
 <div id="status">PLAM TV | Karibu kwenye burudani yako.</div>
 
 <div id="home">
- <div class="hero">
-  <h1>WELCOME TO PLAM TV</h1>
-  <p>Burudani yako inaanzia hapa. Sinema, mpira, habari na Live TV sehemu moja.</p>
-  <button class="primary" onclick="showSection('movies')">TAZAMA SINEMA ▶</button>
-  <button class="secondary" onclick="showSection('live')">LIVE TV</button>
- </div>
+<div class="hero">
+<h1>WELCOME TO PLAM TV</h1>
+<p>Burudani yako inaanzia hapa. Sinema, mpira, habari na Live TV sehemu moja.</p>
+<button class="primary" onclick="showSection('movies')">TAZAMA SINEMA ▶</button>
+<button class="secondary" onclick="showSection('live')">LIVE TV</button>
+</div>
 
- <section>
-  <h2 class="section-title">Explore Categories</h2>
-  <div class="categories">
-   <button class="category" onclick="showSection('live')">📡 Live TV</button>
-   <button class="category" onclick="showSection('movies')">🎬 Sinema</button>
-   <button class="category" onclick="showSection('series')">📺 Series</button>
-   <button class="category" onclick="showSection('sports')">⚽ Mpira</button>
-   <button class="category" onclick="showSection('news')">📰 Habari</button>
-   <button class="category" onclick="showSection('music')">🎵 Music</button>
-  </div>
- </section>
+<section>
+<h2 class="section-title">Explore Categories</h2>
+<div class="categories">
+<button class="category" onclick="showSection('live')">📡 Live TV</button>
+<button class="category" onclick="showSection('movies')">🎬 Sinema</button>
+<button class="category" onclick="showSection('series')">📺 Series</button>
+<button class="category" onclick="showSection('sports')">⚽ Mpira</button>
+<button class="category" onclick="showSection('news')">📰 Habari</button>
+<button class="category" onclick="showSection('music')">🎵 Music</button>
+</div>
+</section>
 
- <section>
-  <h2 class="section-title">🔥 Featured Content</h2>
-  <div class="grid" id="featured"></div>
- </section>
+<section>
+<h2 class="section-title">🔥 Featured Content</h2>
+<div class="grid" id="featured"></div>
+</section>
 </div>
 
 <section id="live" class="hidden">
- <h2 class="section-title">📡 Live TV</h2>
- <div class="grid" id="liveGrid"></div>
+<h2 class="section-title">📡 Live TV</h2>
+<div class="grid" id="liveGrid"></div>
 </section>
 
 <section id="movies" class="hidden">
- <h2 class="section-title">🎬 Sinema Zetu</h2>
- <div class="grid" id="moviesGrid"></div>
+<h2 class="section-title">🎬 Sinema Zetu</h2>
+<div class="grid" id="moviesGrid"></div>
 </section>
 
 <section id="series" class="hidden">
- <h2 class="section-title">📺 Series</h2>
- <div class="grid" id="seriesGrid"></div>
+<h2 class="section-title">📺 Series</h2>
+<div class="grid" id="seriesGrid"></div>
 </section>
 
 <section id="sports" class="hidden">
- <h2 class="section-title">⚽ Mpira na Michezo</h2>
- <div class="grid" id="sportsGrid"></div>
+<h2 class="section-title">⚽ Mpira na Michezo</h2>
+<div class="grid" id="sportsGrid"></div>
 </section>
 
 <section id="news" class="hidden">
- <h2 class="section-title">📰 Habari</h2>
- <div class="grid" id="newsGrid"></div>
+<h2 class="section-title">📰 Habari</h2>
+<div class="grid" id="newsGrid"></div>
 </section>
 
 <section id="music" class="hidden">
- <h2 class="section-title">🎵 Music</h2>
- <div class="grid" id="musicGrid"></div>
+<h2 class="section-title">🎵 Music</h2>
+<div class="grid" id="musicGrid"></div>
 </section>
 
 <section id="channels" class="hidden">
- <h2 class="section-title">📺 Channels</h2>
- <div class="grid" id="channelsGrid"></div>
+<h2 class="section-title">📺 Channels</h2>
+<div class="grid" id="channelsGrid"></div>
 </section>
 
 <section id="searchSection">
- <h2 class="section-title">🔎 Tafuta PLAM TV</h2>
- <input id="search" placeholder="Tafuta sinema, habari au channel..." oninput="searchContent()">
- <div class="grid" id="searchResults"></div>
+<h2 class="section-title">🔎 Tafuta PLAM TV</h2>
+<input id="search" placeholder="Tafuta sinema, habari au channel..." oninput="searchContent()">
+<div class="grid" id="searchResults"></div>
 </section>
 
 <!-- ADMIN DASHBOARD -->
 <section id="admin" class="hidden">
- <h2 class="section-title">⚙️ PLAM TV ADMIN DASHBOARD</h2>
+<h2 class="section-title">⚙️ PLAM TV ADMIN DASHBOARD</h2>
+<div class="notice">Umeingia kama Admin. Hapa unaweza kusimamia maudhui ya PLAM TV.</div>
 
- <div class="notice">
-  Umeingia kama Admin. Hapa unaweza kusimamia maudhui ya PLAM TV.
- </div>
+<div class="form-box">
+<h3>📂 Ongeza Category</h3>
+<input id="catName" placeholder="Jina la category">
+<input id="catDescription" placeholder="Maelezo">
+<button class="primary" onclick="saveCategory()">HIFADHI CATEGORY</button>
+</div>
 
- <div class="form-box">
-  <h3>📂 Ongeza Category</h3>
-  <input id="catName" placeholder="Jina la category">
-  <input id="catDescription" placeholder="Maelezo">
-  <button class="primary" onclick="saveCategory()">HIFADHI CATEGORY</button>
- </div>
+<div class="form-box">
+<h3 id="videoFormTitle">🎬 Ongeza Video / Sinema</h3>
+<input type="hidden" id="videoId">
+<input id="videoTitle" placeholder="Jina la video">
+<textarea id="videoDescription" placeholder="Maelezo ya video"></textarea>
+<div class="form-row">
+<select id="videoCategory"></select>
+<select id="videoAccess">
+<option value="free">Bure</option>
+<option value="premium">Premium</option>
+</select>
+</div>
+<input id="videoImage" placeholder="Image URL / Picha ya jalada">
+<input id="videoUrl" placeholder="Video URL (MP4 au HLS yenye ruhusa)">
+<label><input type="checkbox" id="videoPublished" style="width:auto" checked> Chapisha video</label>
+<br><br>
+<button class="primary" onclick="saveVideo()">HIFADHI VIDEO</button>
+<button class="secondary" onclick="clearVideoForm()">SAFISHA</button>
+</div>
 
- <div class="form-box">
-  <h3 id="videoFormTitle">🎬 Ongeza Video / Sinema</h3>
-  <input type="hidden" id="videoId">
-  <input id="videoTitle" placeholder="Jina la video">
-  <textarea id="videoDescription" placeholder="Maelezo ya video"></textarea>
-  <div class="form-row">
-   <select id="videoCategory"></select>
-   <select id="videoAccess">
-    <option value="free">Bure</option>
-    <option value="premium">Premium</option>
-   </select>
-  </div>
-  <input id="videoImage" placeholder="Image URL / Picha ya jalada">
-  <input id="videoUrl" placeholder="Video URL (MP4 au HLS yenye ruhusa)">
-  <label><input type="checkbox" id="videoPublished" style="width:auto"> Chapisha video</label>
-  <br><br>
-  <button class="primary" onclick="saveVideo()">HIFADHI VIDEO</button>
-  <button class="secondary" onclick="clearVideoForm()">SAFISHA</button>
- </div>
+<div class="form-box">
+<h3 id="channelFormTitle">📡 Ongeza TV Channel</h3>
+<input type="hidden" id="channelId">
+<input id="channelName" placeholder="Jina la channel">
+<input id="channelLogo" placeholder="Logo URL">
+<input id="channelStream" placeholder="Stream URL yenye ruhusa">
+<textarea id="channelDescription" placeholder="Maelezo ya channel"></textarea>
+<select id="channelAccess">
+<option value="free">Bure</option>
+<option value="premium">Premium</option>
+</select>
+<label><input type="checkbox" id="channelActive" style="width:auto"> Ionyeshe kwa watazamaji</label>
+<br><br>
+<button class="primary" onclick="saveChannel()">HIFADHI CHANNEL</button>
+<button class="secondary" onclick="clearChannelForm()">SAFISHA</button>
+</div>
 
- <div class="form-box">
-  <h3 id="channelFormTitle">📡 Ongeza TV Channel</h3>
-  <input type="hidden" id="channelId">
-  <input id="channelName" placeholder="Jina la channel">
-  <input id="channelLogo" placeholder="Logo URL">
-  <input id="channelStream" placeholder="Stream URL yenye ruhusa">
-  <textarea id="channelDescription" placeholder="Maelezo ya channel"></textarea>
-  <select id="channelAccess">
-   <option value="free">Bure</option>
-   <option value="premium">Premium</option>
-  </select>
-  <label><input type="checkbox" id="channelActive" style="width:auto"> Ionyeshe kwa watazamaji</label>
-  <br><br>
-  <button class="primary" onclick="saveChannel()">HIFADHI CHANNEL</button>
-  <button class="secondary" onclick="clearChannelForm()">SAFISHA</button>
- </div>
+<div class="form-box">
+<h3 id="newsFormTitle">📰 Ongeza Habari</h3>
+<input type="hidden" id="newsId">
+<input id="newsTitle" placeholder="Kichwa cha habari">
+<textarea id="newsContent" placeholder="Andika habari hapa"></textarea>
+<input id="newsImage" placeholder="Image URL">
+<input id="newsCategory" placeholder="Mfano: Tanzania, Dunia, Michezo">
+<label><input type="checkbox" id="newsPublished" style="width:auto"> Chapisha habari</label>
+<br><br>
+<button class="primary" onclick="saveNews()">HIFADHI HABARI</button>
+<button class="secondary" onclick="clearNewsForm()">SAFISHA</button>
+</div>
 
- <div class="form-box">
-  <h3 id="newsFormTitle">📰 Ongeza Habari</h3>
-  <input type="hidden" id="newsId">
-  <input id="newsTitle" placeholder="Kichwa cha habari">
-  <textarea id="newsContent" placeholder="Andika habari hapa"></textarea>
-  <input id="newsImage" placeholder="Image URL">
-  <input id="newsCategory" placeholder="Mfano: Tanzania, Dunia, Michezo">
-  <label><input type="checkbox" id="newsPublished" style="width:auto"> Chapisha habari</label>
-  <br><br>
-  <button class="primary" onclick="saveNews()">HIFADHI HABARI</button>
-  <button class="secondary" onclick="clearNewsForm()">SAFISHA</button>
- </div>
-
- <h3>🎬 Simamia Video</h3>
- <div id="adminVideos"></div>
-
- <h3>📡 Simamia Channel</h3>
- <div id="adminChannels"></div>
-
- <h3>📰 Simamia Habari</h3>
- <div id="adminNews"></div>
+<h3>🎬 Simamia Video</h3>
+<div id="adminVideos"></div>
+<h3>📡 Simamia Channel</h3>
+<div id="adminChannels"></div>
+<h3>📰 Simamia Habari</h3>
+<div id="adminNews"></div>
 </section>
 
 <!-- PLAYER -->
 <div class="player" id="player">
- <div class="player-box">
-  <button class="close" onclick="closePlayer()">CLOSE ✕</button>
-  <h3 id="playerTitle">PLAM TV Player</h3>
-  <video id="video" controls playsinline></video>
-  <p class="muted" id="playerDescription"></p>
- </div>
+<div class="player-box">
+<button class="close" onclick="closePlayer()">CLOSE ✕</button>
+<h3 id="playerTitle">PLAM TV Player</h3>
+
+<video
+id="video"
+controls
+playsinline
+preload="metadata"
+muted="false"
+></video>
+
+<div class="volume-control">
+<label for="volume">🔊 Volume</label>
+<input type="range" id="volume" min="0" max="1" step="0.05" value="1" oninput="changeVolume(this.value)">
+<span id="volumeValue">100%</span>
+</div>
+
+<p class="muted" id="playerDescription"></p>
+<p class="muted" id="playerError"></p>
+</div>
 </div>
 
 <!-- NEWS READER -->
 <div class="login" id="newsReader">
- <div class="login-box">
-  <button class="close" onclick="closeNews()">CLOSE ✕</button>
-  <h2 id="readerTitle"></h2>
-  <img id="readerImage" style="width:100%;border-radius:8px">
-  <p id="readerContent" style="line-height:1.8"></p>
- </div>
+<div class="login-box">
+<button class="close" onclick="closeNews()">CLOSE ✕</button>
+<h2 id="readerTitle"></h2>
+<img id="readerImage" style="width:100%;border-radius:8px">
+<p id="readerContent" style="line-height:1.8"></p>
+</div>
 </div>
 
 <!-- LOGIN -->
 <div class="login" id="login">
- <div class="login-box">
-  <button class="close" onclick="closeLogin()">CLOSE ✕</button>
-  <h2>PLAM TV 📺</h2>
-  <div id="loginForm">
-   <p>Ingia kwenye akaunti yako</p>
-   <input type="email" id="loginEmail" placeholder="Email address">
-   <input type="password" id="loginPassword" placeholder="Password">
-   <button class="primary" style="width:100%" onclick="loginUser()">LOGIN</button>
-   <p class="muted">Huna akaunti? <a href="#" onclick="showRegister();return false" style="color:#00c878">Jisajili hapa</a></p>
-  </div>
+<div class="login-box">
+<button class="close" onclick="closeLogin()">CLOSE ✕</button>
+<h2>PLAM TV 📺</h2>
 
-  <div id="registerForm" class="hidden">
-   <p>Fungua akaunti mpya</p>
-   <input id="registerName" placeholder="Jina lako">
-   <input type="email" id="registerEmail" placeholder="Email address">
-   <input type="password" id="registerPassword" placeholder="Password (angalau herufi 6)">
-   <button class="primary" style="width:100%" onclick="registerUser()">JISAJILI</button>
-   <p class="muted">Una akaunti? <a href="#" onclick="showLogin();return false" style="color:#00c878">Ingia hapa</a></p>
-  </div>
-  <p id="authMessage" class="muted"></p>
- </div>
+<div id="loginForm">
+<p>Ingia kwenye akaunti yako</p>
+<input type="email" id="loginEmail" placeholder="Email address">
+<input type="password" id="loginPassword" placeholder="Password">
+<button class="primary" style="width:100%" onclick="loginUser()">LOGIN</button>
+<p class="muted">Huna akaunti? <a href="#" onclick="showRegister();return false" style="color:#00c878">Jisajili hapa</a></p>
+</div>
+
+<div id="registerForm" class="hidden">
+<p>Fungua akaunti mpya</p>
+<input id="registerName" placeholder="Jina lako">
+<input type="email" id="registerEmail" placeholder="Email address">
+<input type="password" id="registerPassword" placeholder="Password (angalau herufi 6)">
+<button class="primary" style="width:100%" onclick="registerUser()">JISAJILI</button>
+<p class="muted">Una akaunti? <a href="#" onclick="showLogin();return false" style="color:#00c878">Ingia hapa</a></p>
+</div>
+<p id="authMessage" class="muted"></p>
+</div>
 </div>
 
 <footer>
- <div class="logo">PLAM TV 📺</div>
- <p>Entertainment. Sports. Movies. News. Live TV.</p>
- <p>© 2026 PLAM TV. All Rights Reserved.</p>
+<div class="logo">PLAM TV 📺</div>
+<p>Entertainment. Sports. Movies. News. Live TV.</p>
+<p>© 2026 PLAM TV. All Rights Reserved.</p>
 </footer>
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
 
 <script>
-// ==================================
-// PLAM TV SUPABASE CONNECTION
-// ==================================
+// SUPABASE CONNECTION
 
 const SUPABASE_URL = "https://iwjzrsbjiifeddhkmgvk.supabase.co";
-
 const SUPABASE_KEY = "sb_publishable_BULAdVuWLyzhNZnazP6eYw_rUI3YR87";
 
-const db = window.supabase.createClient(
- SUPABASE_URL,
- SUPABASE_KEY
-);
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-let currentUser = null;
-let isAdmin = false;
-let videos = [];
-let channels = [];
-let news = [];
-let categories = [];
-let hlsPlayer = null;
+let currentUser=null;
+let isAdmin=false;
+let videos=[];
+let channels=[];
+let news=[];
+let categories=[];
+let hlsPlayer=null;
 
-// ==================================
-// HELPERS
-// ==================================
-
-function el(id){
- return document.getElementById(id);
-}
+function el(id){return document.getElementById(id)}
 
 function safe(value){
- return String(value ?? "").replace(/[&<>"']/g, c => ({
-  "&":"&amp;",
-  "<":"&lt;",
-  ">":"&gt;",
-  '"':"&quot;",
-  "'":"&#39;"
- })[c]);
+return String(value??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+})[c]);
 }
 
-function message(text){
- el("status").textContent = text;
-}
+function message(text){el("status").textContent=text}
 
 function showSection(id){
- const sections = [
-  "home","live","movies","series","sports",
-  "news","music","channels","admin"
- ];
-
- sections.forEach(s=>{
-  el(s).classList.toggle("hidden",s!==id);
- });
-
- el("searchSection").classList.toggle("hidden",id==="admin");
-
- window.scrollTo({top:0,behavior:"smooth"});
+const sections=["home","live","movies","series","sports","news","music","channels","admin"];
+sections.forEach(s=>el(s).classList.toggle("hidden",s!==id));
+el("searchSection").classList.toggle("hidden",id==="admin");
+window.scrollTo({top:0,behavior:"smooth"});
 }
 
-// ==================================
 // AUTHENTICATION
-// ==================================
 
 function openLogin(){
- el("login").style.display="flex";
- showLogin();
+el("login").style.display="flex";
+showLogin();
 }
 
-function closeLogin(){
- el("login").style.display="none";
-}
+function closeLogin(){el("login").style.display="none"}
 
 function showLogin(){
- el("loginForm").classList.remove("hidden");
- el("registerForm").classList.add("hidden");
- el("authMessage").textContent="";
+el("loginForm").classList.remove("hidden");
+el("registerForm").classList.add("hidden");
+el("authMessage").textContent="";
 }
 
 function showRegister(){
- el("loginForm").classList.add("hidden");
- el("registerForm").classList.remove("hidden");
- el("authMessage").textContent="";
+el("loginForm").classList.add("hidden");
+el("registerForm").classList.remove("hidden");
+el("authMessage").textContent="";
 }
 
 async function registerUser(){
- const name=el("registerName").value.trim();
- const email=el("registerEmail").value.trim();
- const password=el("registerPassword").value;
+const name=el("registerName").value.trim();
+const email=el("registerEmail").value.trim();
+const password=el("registerPassword").value;
 
- if(!name||!email||password.length<6){
-  return alert("Jaza taarifa zote. Password iwe na angalau herufi 6.");
- }
+if(!name||!email||password.length<6){
+return alert("Jaza taarifa zote. Password iwe na angalau herufi 6.");
+}
 
- el("authMessage").textContent="Inatengeneza akaunti...";
+el("authMessage").textContent="Inatengeneza akaunti...";
 
- const {data,error}=await db.auth.signUp({
-  email,
-  password,
-  options:{
-   data:{full_name:name}
-  }
- });
+const {data,error}=await db.auth.signUp({
+email,password,options:{data:{full_name:name}}
+});
 
- if(error){
-  el("authMessage").textContent=error.message;
-  return;
- }
+if(error){
+el("authMessage").textContent=error.message;
+return;
+}
 
- if(data.session){
-  el("authMessage").textContent="Usajili umefanikiwa!";
- }else{
-  el("authMessage").textContent=
-   "Angalia email yako kuthibitisha akaunti, kama email confirmation imewashwa.";
- }
+el("authMessage").textContent=data.session?
+"Usajili umefanikiwa!":
+"Angalia email yako kuthibitisha akaunti.";
 }
 
 async function loginUser(){
- const email=el("loginEmail").value.trim();
- const password=el("loginPassword").value;
+const email=el("loginEmail").value.trim();
+const password=el("loginPassword").value;
 
- if(!email||!password){
-  return alert("Weka email na password.");
- }
+if(!email||!password)return alert("Weka email na password.");
 
- el("authMessage").textContent="Inaingia...";
+el("authMessage").textContent="Inaingia...";
 
- const {error}=await db.auth.signInWithPassword({
-  email,password
- });
+const {error}=await db.auth.signInWithPassword({email,password});
 
- if(error){
-  el("authMessage").textContent=error.message;
-  return;
- }
+if(error){
+el("authMessage").textContent=error.message;
+return;
+}
 
- closeLogin();
- await loadProfile();
- await loadAll();
+closeLogin();
+await loadProfile();
+await loadAll();
 }
 
 async function logoutUser(){
- await db.auth.signOut();
- currentUser=null;
- isAdmin=false;
- updateAccount();
- showSection("home");
- await loadAll();
- message("Umetoka kwenye akaunti.");
+await db.auth.signOut();
+currentUser=null;
+isAdmin=false;
+updateAccount();
+showSection("home");
+await loadAll();
+message("Umetoka kwenye akaunti.");
 }
 
 async function loadProfile(){
- const {data:{user}}=await db.auth.getUser();
+const {data:{user}}=await db.auth.getUser();
+currentUser=user;
+isAdmin=false;
 
- currentUser=user;
- isAdmin=false;
+if(user){
+const {data,error}=await db.from("profiles")
+.select("role,full_name").eq("id",user.id).maybeSingle();
 
- if(user){
-  const {data,error}=await db
-   .from("profiles")
-   .select("role,full_name")
-   .eq("id",user.id)
-   .maybeSingle();
-
-  if(error){
-   console.error(error);
-  }
-
-  isAdmin=data?.role==="admin";
- }
-
- updateAccount();
+if(error)console.error("Profile:",error);
+isAdmin=data?.role==="admin";
+}
+updateAccount();
 }
 
 function updateAccount(){
- if(!currentUser){
-  el("accountBtn").textContent="LOGIN";
-  el("accountBtn").onclick=openLogin;
-  return;
- }
-
- el("accountBtn").textContent=isAdmin?"ADMIN":"AKAUNTI";
- el("accountBtn").onclick=()=>{
-  if(isAdmin){
-   showSection("admin");
-   loadAdmin();
-  }else{
-   alert("Umeingia kama mtazamaji wa PLAM TV.");
-  }
- };
-
- if(isAdmin){
-  message("Karibu Admin wa PLAM TV.");
- }
+if(!currentUser){
+el("accountBtn").textContent="LOGIN";
+el("accountBtn").onclick=openLogin;
+return;
 }
 
-// ==================================
-// LOAD DATABASE
-// ==================================
+el("accountBtn").textContent=isAdmin?"ADMIN":"AKAUNTI";
+el("accountBtn").onclick=()=>{
+if(isAdmin){
+showSection("admin");
+loadAdmin();
+}else{
+alert("Umeingia kama mtazamaji wa PLAM TV.");
+}
+};
+
+if(isAdmin)message("Karibu Admin wa PLAM TV.");
+}
+
+// DATABASE
 
 async function loadAll(){
- await Promise.all([
-  loadCategories(),
-  loadVideos(),
-  loadChannels(),
-  loadNews()
- ]);
+await Promise.all([
+loadCategories(),
+loadVideos(),
+loadChannels(),
+loadNews()
+]);
 }
 
 async function loadCategories(){
- const {data,error}=await db
-  .from("categories")
-  .select("*")
-  .eq("active",true)
-  .order("name");
+const {data,error}=await db.from("categories")
+.select("*").eq("active",true).order("name");
 
- if(error){
-  console.error(error);
-  return;
- }
+if(error){
+console.error("Categories:",error);
+return;
+}
 
- categories=data||[];
+categories=data||[];
 
- el("videoCategory").innerHTML=
-  '<option value="">Chagua Category</option>'+
-  categories.map(c=>
-   `<option value="${c.id}">${safe(c.name)}</option>`
-  ).join("");
+el("videoCategory").innerHTML=
+'<option value="">Chagua Category</option>'+
+categories.map(c=>`<option value="${c.id}">${safe(c.name)}</option>`).join("");
 }
 
 async function loadVideos(){
- const {data,error}=await db
-  .from("videos")
-  .select("*,categories(name)")
-  .eq("published",true)
-  .order("created_at",{ascending:false});
+const {data,error}=await db.from("videos")
+.select("*,categories(name)")
+.eq("published",true)
+.order("created_at",{ascending:false});
 
- if(error){
-  console.error(error);
-  message("Tatizo la kupakia video.");
-  return;
- }
+if(error){
+console.error("Videos:",error);
+message("Tatizo la kupakia video: "+error.message);
+return;
+}
 
- videos=data||[];
- renderVideos();
+videos=data||[];
+renderVideos();
 }
 
 async function loadChannels(){
- const {data,error}=await db
-  .from("channels")
-  .select("*")
-  .eq("active",true)
-  .order("name");
+const {data,error}=await db.from("channels")
+.select("*").eq("active",true).order("name");
 
- if(error){
-  console.error(error);
-  return;
- }
+if(error){
+console.error("Channels:",error);
+return;
+}
 
- channels=data||[];
- renderChannels();
+channels=data||[];
+renderChannels();
 }
 
 async function loadNews(){
- const {data,error}=await db
-  .from("news")
-  .select("*")
-  .eq("published",true)
-  .order("created_at",{ascending:false});
+const {data,error}=await db.from("news")
+.select("*").eq("published",true)
+.order("created_at",{ascending:false});
 
- if(error){
-  console.error(error);
-  return;
- }
-
- news=data||[];
- renderNews();
+if(error){
+console.error("News:",error);
+return;
 }
 
-// ==================================
+news=data||[];
+renderNews();
+}
+
 // VIDEO DISPLAY
-// ==================================
+
+function imageFallback(img){
+img.onerror=null;
+img.src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=500";
+}
 
 function videoCard(v){
- const category=v.categories?.name||"VIDEO";
- return `
- <div class="card" onclick="playVideo('${v.id}')">
-  <img src="${safe(v.thumbnail_url||'https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=500')}" alt="">
-  <div class="card-info">
-   <h3>${safe(v.title)}</h3>
-   <p>${safe(category)}</p>
-   <span class="badge">${v.access_type==="premium"?"PREMIUM":"BURE"}</span>
-  </div>
- </div>`;
+const category=v.categories?.name||"VIDEO";
+const image=v.thumbnail_url||"https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=500";
+
+return `
+<div class="card" onclick="playVideo('${v.id}')">
+<img src="${safe(image)}" alt="${safe(v.title)}" onerror="imageFallback(this)">
+<div class="card-info">
+<h3>${safe(v.title)}</h3>
+<p>${safe(category)}</p>
+<span class="badge">${v.access_type==="premium"?"PREMIUM":"BURE"}</span>
+</div>
+</div>`;
 }
 
 function renderVideos(){
- el("featured").innerHTML=videos.slice(0,12).map(videoCard).join("");
+el("featured").innerHTML=videos.length?
+videos.slice(0,12).map(videoCard).join(""):
+'<p class="empty">Bado hakuna video zilizochapishwa.</p>';
 
- const groups={
-  movies:["movie","movies","sinema","filamu"],
-  series:["series","series","tamthilia"],
-  sports:["sport","sports","mpira","michezo"],
-  music:["music","muziki"]
- };
+const groups={
+movies:["movie","movies","sinema","filamu"],
+series:["series","tamthilia"],
+sports:["sport","sports","mpira","michezo"],
+music:["music","muziki"]
+};
 
- Object.keys(groups).forEach(group=>{
-  const filtered=videos.filter(v=>{
-   const category=(v.categories?.name||"").toLowerCase();
-   return groups[group].some(word=>category.includes(word));
-  });
+const targets={
+movies:"moviesGrid",
+series:"seriesGrid",
+sports:"sportsGrid",
+music:"musicGrid"
+};
 
-  el(group==="movies"?"moviesGrid":
-     group==="series"?"seriesGrid":
-     group==="sports"?"sportsGrid":"musicGrid"
-  ).innerHTML=filtered.map(videoCard).join("");
- });
+Object.keys(groups).forEach(group=>{
+const filtered=videos.filter(v=>{
+const category=(v.categories?.name||"").toLowerCase();
+return groups[group].some(word=>category.includes(word));
+});
 
+el(targets[group]).innerHTML=filtered.length?
+filtered.map(videoCard).join(""):
+'<p class="empty">Hakuna maudhui yaliyopatikana.</p>';
+});
+}
+
+function preparePlayer(){
+const video=el("video");
+
+if(hlsPlayer){
+hlsPlayer.destroy();
+hlsPlayer=null;
+}
+
+video.pause();
+video.removeAttribute("src");
+video.muted=false;
+video.defaultMuted=false;
+video.volume=1;
+video.load();
+
+el("volume").value=1;
+el("volumeValue").textContent="100%";
+el("playerError").textContent="";
+}
+
+function startMedia(url){
+const video=el("video");
+const isHls=/\.m3u8($|\?)/i.test(url);
+
+video.muted=false;
+video.defaultMuted=false;
+video.volume=Number(el("volume").value||1);
+
+if(isHls){
+if(window.Hls&&Hls.isSupported()){
+hlsPlayer=new Hls();
+hlsPlayer.on(Hls.Events.ERROR,(event,data)=>{
+if(data.fatal){
+el("playerError").textContent="Tatizo la kucheza Live/Video. Angalia stream URL.";
+}
+});
+hlsPlayer.loadSource(url);
+hlsPlayer.attachMedia(video);
+}else if(video.canPlayType("application/vnd.apple.mpegurl")){
+video.src=url;
+}else{
+el("playerError").textContent="Kifaa hiki hakiwezi kucheza HLS stream hii.";
+}
+}else{
+video.src=url;
+}
+
+video.onerror=()=>{
+el("playerError").textContent=
+"Video haikuweza kuchezwa. Hakikisha URL ni sahihi na faili lina sauti/video.";
+};
+
+}
+
+function changeVolume(value){
+const video=el("video");
+video.volume=Number(value);
+video.muted=Number(value)===0;
+el("volumeValue").textContent=Math.round(Number(value)*100)+"%";
 }
 
 async function playVideo(id){
- const v=videos.find(x=>x.id===id);
- if(!v)return;
+const v=videos.find(x=>x.id===id);
+if(!v)return;
 
- if(v.access_type==="premium"&&!isAdmin){
-  return alert("Video hii ni ya Premium. Tafadhali jiunge na Premium.");
- }
+if(v.access_type==="premium"&&!isAdmin){
+return alert("Video hii ni ya Premium.");
+}
 
- if(!v.video_url){
-  return alert("Video hii bado haina video link.");
- }
+if(!v.video_url)return alert("Video hii haina video link.");
 
- el("playerTitle").textContent=v.title;
- el("playerDescription").textContent=v.description||"";
- el("player").style.display="flex";
+el("playerTitle").textContent=v.title;
+el("playerDescription").textContent=v.description||"";
+el("player").style.display="flex";
 
- const video=el("video");
-
- if(hlsPlayer){
-  hlsPlayer.destroy();
-  hlsPlayer=null;
- }
-
- video.pause();
- video.removeAttribute("src");
- video.load();
-
- if(v.video_url.includes(".m3u8")&&window.Hls&&Hls.isSupported()){
-  hlsPlayer=new Hls();
-  hlsPlayer.loadSource(v.video_url);
-  hlsPlayer.attachMedia(video);
- }else{
-  video.src=v.video_url;
- }
-
+preparePlayer();
+startMedia(v.video_url);
 }
 
 function closePlayer(){
- const video=el("video");
- video.pause();
+const video=el("video");
+video.pause();
 
- if(hlsPlayer){
-  hlsPlayer.destroy();
-  hlsPlayer=null;
- }
-
- video.removeAttribute("src");
- video.load();
- el("player").style.display="none";
+if(hlsPlayer){
+hlsPlayer.destroy();
+hlsPlayer=null;
 }
 
-// ==================================
+video.removeAttribute("src");
+video.load();
+el("player").style.display="none";
+}
+
 // CHANNELS
-// ==================================
 
 function renderChannels(){
- el("liveGrid").innerHTML=channels.map(c=>`
-  <div class="card" onclick="playChannel('${c.id}')">
-   <img src="${safe(c.logo_url||'https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=500')}">
-   <div class="card-info">
-    <h3>${safe(c.name)}</h3>
-    <p>LIVE TV</p>
-    <span class="badge">${c.access_type==="premium"?"PREMIUM":"BURE"}</span>
-   </div>
-  </div>
- `).join("");
+const html=channels.map(c=>`
+<div class="card" onclick="playChannel('${c.id}')">
+<img src="${safe(c.logo_url||'https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=500')}" onerror="imageFallback(this)">
+<div class="card-info">
+<h3>${safe(c.name)}</h3>
+<p>LIVE TV</p>
+<span class="badge">${c.access_type==="premium"?"PREMIUM":"BURE"}</span>
+</div>
+</div>`).join("");
 
- el("channelsGrid").innerHTML=el("liveGrid").innerHTML;
+el("liveGrid").innerHTML=html||'<p class="empty">Hakuna channel zilizopo.</p>';
+el("channelsGrid").innerHTML=html||'<p class="empty">Hakuna channel zilizopo.</p>';
 }
 
 async function playChannel(id){
- const c=channels.find(x=>x.id===id);
- if(!c)return;
+const c=channels.find(x=>x.id===id);
+if(!c)return;
 
- if(c.access_type==="premium"&&!isAdmin){
-  return alert("Channel hii inahitaji Premium.");
- }
-
- if(!c.stream_url){
-  return alert("Channel hii haina stream link.");
- }
-
- el("playerTitle").textContent="LIVE: "+c.name;
- el("playerDescription").textContent=c.description||"";
- el("player").style.display="flex";
-
- const video=el("video");
-
- if(hlsPlayer){
-  hlsPlayer.destroy();
-  hlsPlayer=null;
- }
-
- video.pause();
- video.removeAttribute("src");
- video.load();
-
- if(c.stream_url.includes(".m3u8")&&window.Hls&&Hls.isSupported()){
-  hlsPlayer=new Hls();
-  hlsPlayer.loadSource(c.stream_url);
-  hlsPlayer.attachMedia(video);
- }else{
-  video.src=c.stream_url;
- }
+if(c.access_type==="premium"&&!isAdmin){
+return alert("Channel hii inahitaji Premium.");
 }
 
-// ==================================
+if(!c.stream_url)return alert("Channel hii haina stream link.");
+
+el("playerTitle").textContent="LIVE: "+c.name;
+el("playerDescription").textContent=c.description||"";
+el("player").style.display="flex";
+
+preparePlayer();
+startMedia(c.stream_url);
+}
+
 // NEWS
-// ==================================
 
 function renderNews(){
- el("newsGrid").innerHTML=news.map(n=>`
-  <div class="card" onclick="readNews('${n.id}')">
-   <img src="${safe(n.image_url||'https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=500')}">
-   <div class="card-info">
-    <h3>${safe(n.title)}</h3>
-    <p>${safe(n.category||"Habari")}</p>
-    <span class="tag">SOMA HABARI →</span>
-   </div>
-  </div>
- `).join("");
+el("newsGrid").innerHTML=news.length?news.map(n=>`
+<div class="card" onclick="readNews('${n.id}')">
+<img src="${safe(n.image_url||'https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=500')}" onerror="imageFallback(this)">
+<div class="card-info">
+<h3>${safe(n.title)}</h3>
+<p>${safe(n.category||"Habari")}</p>
+<span class="tag">SOMA HABARI →</span>
+</div>
+</div>`).join(""):'<p class="empty">Hakuna habari zilizochapishwa.</p>';
 }
 
 function readNews(id){
- const n=news.find(x=>x.id===id);
- if(!n)return;
+const n=news.find(x=>x.id===id);
+if(!n)return;
 
- el("readerTitle").textContent=n.title;
- el("readerContent").textContent=n.content||"";
- el("readerImage").src=n.image_url||"";
- el("newsReader").style.display="flex";
+el("readerTitle").textContent=n.title;
+el("readerContent").textContent=n.content||"";
+el("readerImage").src=n.image_url||"";
+el("newsReader").style.display="flex";
 }
 
-function closeNews(){
- el("newsReader").style.display="none";
-}
+function closeNews(){el("newsReader").style.display="none"}
 
-// ==================================
 // SEARCH
-// ==================================
 
 function searchContent(){
- const q=el("search").value.toLowerCase().trim();
+const q=el("search").value.toLowerCase().trim();
 
- const found=videos.filter(v=>
-  (v.title||"").toLowerCase().includes(q)||
-  (v.categories?.name||"").toLowerCase().includes(q)
- );
+const found=videos.filter(v=>
+(v.title||"").toLowerCase().includes(q)||
+(v.categories?.name||"").toLowerCase().includes(q)
+);
 
- el("searchResults").innerHTML=found.map(videoCard).join("");
+el("searchResults").innerHTML=found.map(videoCard).join("");
 }
 
-// ==================================
-// ADMIN: CATEGORIES
-// ==================================
+// ADMIN CATEGORIES
 
 async function saveCategory(){
- if(!isAdmin)return alert("Admin pekee.");
+if(!isAdmin)return alert("Admin pekee.");
 
- const name=el("catName").value.trim();
+const name=el("catName").value.trim();
+if(!name)return alert("Weka jina la category.");
 
- if(!name)return alert("Weka jina la category.");
+const {error}=await db.from("categories").insert({
+name,
+description:el("catDescription").value.trim(),
+active:true
+});
 
- const {error}=await db.from("categories").insert({
-  name,
-  description:el("catDescription").value.trim(),
-  active:true
- });
+if(error)return alert(error.message);
 
- if(error)return alert(error.message);
-
- el("catName").value="";
- el("catDescription").value="";
-
- await loadCategories();
- alert("Category imehifadhiwa.");
+el("catName").value="";
+el("catDescription").value="";
+await loadCategories();
+alert("Category imehifadhiwa.");
 }
 
-// ==================================
-// ADMIN: VIDEOS
-// ==================================
+// ADMIN VIDEOS
 
 function clearVideoForm(){
- ["videoId","videoTitle","videoDescription","videoImage","videoUrl"].forEach(id=>el(id).value="");
- el("videoCategory").value="";
- el("videoAccess").value="free";
- el("videoPublished").checked=false;
- el("videoFormTitle").textContent="🎬 Ongeza Video / Sinema";
+["videoId","videoTitle","videoDescription","videoImage","videoUrl"].forEach(id=>el(id).value="");
+el("videoCategory").value="";
+el("videoAccess").value="free";
+el("videoPublished").checked=true;
+el("videoFormTitle").textContent="🎬 Ongeza Video / Sinema";
 }
 
 async function saveVideo(){
- if(!isAdmin)return alert("Huna ruhusa.");
+if(!isAdmin)return alert("Huna ruhusa.");
 
- const id=el("videoId").value;
- const title=el("videoTitle").value.trim();
- const category_id=el("videoCategory").value;
+const id=el("videoId").value;
+const title=el("videoTitle").value.trim();
+const category_id=el("videoCategory").value;
 
- if(!title||!category_id){
-  return alert("Weka jina la video na category.");
- }
+if(!title||!category_id)return alert("Weka jina la video na category.");
 
- const payload={
-  title,
-  description:el("videoDescription").value,
-  category_id,
-  thumbnail_url:el("videoImage").value.trim()||null,
-  video_url:el("videoUrl").value.trim()||null,
-  access_type:el("videoAccess").value,
-  published:el("videoPublished").checked
- };
+const payload={
+title,
+description:el("videoDescription").value,
+category_id,
+thumbnail_url:el("videoImage").value.trim()||null,
+video_url:el("videoUrl").value.trim()||null,
+access_type:el("videoAccess").value,
+published:el("videoPublished").checked
+};
 
- let result;
+const result=id?
+await db.from("videos").update(payload).eq("id",id):
+await db.from("videos").insert(payload);
 
- if(id){
-  result=await db.from("videos").update(payload).eq("id",id);
- }else{
-  result=await db.from("videos").insert(payload);
- }
+if(result.error)return alert(result.error.message);
 
- if(result.error)return alert(result.error.message);
-
- clearVideoForm();
- await loadVideos();
- await loadAdmin();
-
- alert("Video imehifadhiwa.");
+clearVideoForm();
+await loadVideos();
+await loadAdmin();
+alert("Video imehifadhiwa.");
 }
 
 function editVideo(id){
- const v=videos.find(x=>x.id===id);
- if(!v)return;
+const v=videos.find(x=>x.id===id);
+if(!v)return;
 
- el("videoId").value=v.id;
- el("videoTitle").value=v.title||"";
- el("videoDescription").value=v.description||"";
- el("videoCategory").value=v.category_id||"";
- el("videoAccess").value=v.access_type||"free";
- el("videoImage").value=v.thumbnail_url||"";
- el("videoUrl").value=v.video_url||"";
- el("videoPublished").checked=v.published;
- el("videoFormTitle").textContent="✏️ Hariri Video";
+el("videoId").value=v.id;
+el("videoTitle").value=v.title||"";
+el("videoDescription").value=v.description||"";
+el("videoCategory").value=v.category_id||"";
+el("videoAccess").value=v.access_type||"free";
+el("videoImage").value=v.thumbnail_url||"";
+el("videoUrl").value=v.video_url||"";
+el("videoPublished").checked=v.published;
+el("videoFormTitle").textContent="✏️ Hariri Video";
 
- showSection("admin");
- window.scrollTo({top:300,behavior:"smooth"});
+showSection("admin");
+window.scrollTo({top:300,behavior:"smooth"});
 }
 
 async function deleteVideo(id){
- if(!isAdmin||!confirm("Una uhakika wa kufuta video?"))return;
+if(!isAdmin||!confirm("Una uhakika wa kufuta video?"))return;
 
- const {error}=await db.from("videos").delete().eq("id",id);
+const {error}=await db.from("videos").delete().eq("id",id);
+if(error)return alert(error.message);
 
- if(error)return alert(error.message);
-
- await loadAll();
- await loadAdmin();
- alert("Video imefutwa.");
+await loadAll();
+await loadAdmin();
+alert("Video imefutwa.");
 }
 
-// ==================================
-// ADMIN: CHANNELS
-// ==================================
+// ADMIN CHANNELS
 
 function clearChannelForm(){
- ["channelId","channelName","channelLogo","channelStream","channelDescription"].forEach(id=>el(id).value="");
- el("channelAccess").value="free";
- el("channelActive").checked=false;
- el("channelFormTitle").textContent="📡 Ongeza TV Channel";
+["channelId","channelName","channelLogo","channelStream","channelDescription"].forEach(id=>el(id).value="");
+el("channelAccess").value="free";
+el("channelActive").checked=false;
+el("channelFormTitle").textContent="📡 Ongeza TV Channel";
 }
 
 async function saveChannel(){
- if(!isAdmin)return alert("Admin pekee.");
+if(!isAdmin)return alert("Admin pekee.");
 
- const id=el("channelId").value;
- const name=el("channelName").value.trim();
+const id=el("channelId").value;
+const name=el("channelName").value.trim();
+if(!name)return alert("Weka jina la channel.");
 
- if(!name)return alert("Weka jina la channel.");
+const payload={
+name,
+logo_url:el("channelLogo").value.trim()||null,
+stream_url:el("channelStream").value.trim()||null,
+description:el("channelDescription").value,
+access_type:el("channelAccess").value,
+active:el("channelActive").checked
+};
 
- const payload={
-  name,
-  logo_url:el("channelLogo").value.trim()||null,
-  stream_url:el("channelStream").value.trim()||null,
-  description:el("channelDescription").value,
-  access_type:el("channelAccess").value,
-  active:el("channelActive").checked
- };
+const result=id?
+await db.from("channels").update(payload).eq("id",id):
+await db.from("channels").insert(payload);
 
- const result=id
-  ?await db.from("channels").update(payload).eq("id",id)
-  :await db.from("channels").insert(payload);
+if(result.error)return alert(result.error.message);
 
- if(result.error)return alert(result.error.message);
-
- clearChannelForm();
- await loadChannels();
- await loadAdmin();
-
- alert("Channel imehifadhiwa.");
+clearChannelForm();
+await loadChannels();
+await loadAdmin();
+alert("Channel imehifadhiwa.");
 }
 
 function editChannel(id){
- const c=channels.find(x=>x.id===id);
- if(!c)return;
+const c=channels.find(x=>x.id===id);
+if(!c)return;
 
- el("channelId").value=c.id;
- el("channelName").value=c.name||"";
- el("channelLogo").value=c.logo_url||"";
- el("channelStream").value=c.stream_url||"";
- el("channelDescription").value=c.description||"";
- el("channelAccess").value=c.access_type||"free";
- el("channelActive").checked=c.active;
- el("channelFormTitle").textContent="✏️ Hariri Channel";
+el("channelId").value=c.id;
+el("channelName").value=c.name||"";
+el("channelLogo").value=c.logo_url||"";
+el("channelStream").value=c.stream_url||"";
+el("channelDescription").value=c.description||"";
+el("channelAccess").value=c.access_type||"free";
+el("channelActive").checked=c.active;
+el("channelFormTitle").textContent="✏️ Hariri Channel";
 
- showSection("admin");
- window.scrollTo({top:650,behavior:"smooth"});
+showSection("admin");
+window.scrollTo({top:650,behavior:"smooth"});
 }
 
 async function deleteChannel(id){
- if(!isAdmin||!confirm("Futa channel hii?"))return;
+if(!isAdmin||!confirm("Futa channel hii?"))return;
 
- const {error}=await db.from("channels").delete().eq("id",id);
+const {error}=await db.from("channels").delete().eq("id",id);
+if(error)return alert(error.message);
 
- if(error)return alert(error.message);
-
- await loadChannels();
- await loadAdmin();
+await loadChannels();
+await loadAdmin();
 }
 
-// ==================================
-// ADMIN: NEWS
-// ==================================
+// ADMIN NEWS
 
 function clearNewsForm(){
- ["newsId","newsTitle","newsContent","newsImage","newsCategory"].forEach(id=>el(id).value="");
- el("newsPublished").checked=false;
- el("newsFormTitle").textContent="📰 Ongeza Habari";
+["newsId","newsTitle","newsContent","newsImage","newsCategory"].forEach(id=>el(id).value="");
+el("newsPublished").checked=false;
+el("newsFormTitle").textContent="📰 Ongeza Habari";
 }
 
 async function saveNews(){
- if(!isAdmin)return alert("Admin pekee.");
+if(!isAdmin)return alert("Admin pekee.");
 
- const id=el("newsId").value;
- const title=el("newsTitle").value.trim();
+const id=el("newsId").value;
+const title=el("newsTitle").value.trim();
+if(!title)return alert("Weka kichwa cha habari.");
 
- if(!title)return alert("Weka kichwa cha habari.");
+const payload={
+title,
+content:el("newsContent").value,
+image_url:el("newsImage").value.trim()||null,
+category:el("newsCategory").value.trim(),
+published:el("newsPublished").checked
+};
 
- const payload={
-  title,
-  content:el("newsContent").value,
-  image_url:el("newsImage").value.trim()||null,
-  category:el("newsCategory").value.trim(),
-  published:el("newsPublished").checked
- };
+const result=id?
+await db.from("news").update(payload).eq("id",id):
+await db.from("news").insert(payload);
 
- const result=id
-  ?await db.from("news").update(payload).eq("id",id)
-  :await db.from("news").insert(payload);
+if(result.error)return alert(result.error.message);
 
- if(result.error)return alert(result.error.message);
-
- clearNewsForm();
- await loadNews();
- await loadAdmin();
-
- alert("Habari imehifadhiwa.");
+clearNewsForm();
+await loadNews();
+await loadAdmin();
+alert("Habari imehifadhiwa.");
 }
 
 function editNews(id){
- const n=news.find(x=>x.id===id);
- if(!n)return;
+const n=news.find(x=>x.id===id);
+if(!n)return;
 
- el("newsId").value=n.id;
- el("newsTitle").value=n.title||"";
- el("newsContent").value=n.content||"";
- el("newsImage").value=n.image_url||"";
- el("newsCategory").value=n.category||"";
- el("newsPublished").checked=n.published;
- el("newsFormTitle").textContent="✏️ Hariri Habari";
+el("newsId").value=n.id;
+el("newsTitle").value=n.title||"";
+el("newsContent").value=n.content||"";
+el("newsImage").value=n.image_url||"";
+el("newsCategory").value=n.category||"";
+el("newsPublished").checked=n.published;
+el("newsFormTitle").textContent="✏️ Hariri Habari";
 
- showSection("admin");
- window.scrollTo({top:1000,behavior:"smooth"});
+showSection("admin");
+window.scrollTo({top:1000,behavior:"smooth"});
 }
 
 async function deleteNews(id){
- if(!isAdmin||!confirm("Futa habari hii?"))return;
+if(!isAdmin||!confirm("Futa habari hii?"))return;
 
- const {error}=await db.from("news").delete().eq("id",id);
+const {error}=await db.from("news").delete().eq("id",id);
+if(error)return alert(error.message);
 
- if(error)return alert(error.message);
-
- await loadNews();
- await loadAdmin();
+await loadNews();
+await loadAdmin();
 }
 
-// ==================================
 // ADMIN LISTS
-// ==================================
 
 async function loadAdmin(){
- if(!isAdmin)return;
+if(!isAdmin)return;
 
- const [v,c,n]=await Promise.all([
-  db.from("videos").select("*").order("created_at",{ascending:false}),
-  db.from("channels").select("*").order("created_at",{ascending:false}),
-  db.from("news").select("*").order("created_at",{ascending:false})
- ]);
+const [v,c,n]=await Promise.all([
+db.from("videos").select("*").order("created_at",{ascending:false}),
+db.from("channels").select("*").order("created_at",{ascending:false}),
+db.from("news").select("*").order("created_at",{ascending:false})
+]);
 
- if(v.error||c.error||n.error){
-  console.error(v.error,c.error,n.error);
-  return;
- }
-
- el("adminVideos").innerHTML=(v.data||[]).map(x=>`
-  <div class="admin-item">
-   <span>${safe(x.title)} (${safe(x.access_type)})</span>
-   <div class="admin-actions">
-    <button class="secondary" onclick="editVideo('${x.id}')">Hariri</button>
-    <button class="danger" onclick="deleteVideo('${x.id}')">Futa</button>
-   </div>
-  </div>
- `).join("");
-
- el("adminChannels").innerHTML=(c.data||[]).map(x=>`
-  <div class="admin-item">
-   <span>${safe(x.name)}</span>
-   <div class="admin-actions">
-    <button class="secondary" onclick="editChannel('${x.id}')">Hariri</button>
-    <button class="danger" onclick="deleteChannel('${x.id}')">Futa</button>
-   </div>
-  </div>
- `).join("");
-
- el("adminNews").innerHTML=(n.data||[]).map(x=>`
-  <div class="admin-item">
-   <span>${safe(x.title)}</span>
-   <div class="admin-actions">
-    <button class="secondary" onclick="editNews('${x.id}')">Hariri</button>
-    <button class="danger" onclick="deleteNews('${x.id}')">Futa</button>
-   </div>
-  </div>
- `).join("");
+if(v.error||c.error||n.error){
+console.error(v.error,c.error,n.error);
+return;
 }
 
-// ==================================
-// INITIAL STARTUP
-// ==================================
+el("adminVideos").innerHTML=(v.data||[]).map(x=>`
+<div class="admin-item">
+<span>${safe(x.title)} (${safe(x.access_type)}) ${x.published?"✓ Imechapishwa":"Haijachapishwa"}</span>
+<div class="admin-actions">
+<button class="secondary" onclick="editVideo('${x.id}')">Hariri</button>
+<button class="danger" onclick="deleteVideo('${x.id}')">Futa</button>
+</div>
+</div>`).join("");
+
+el("adminChannels").innerHTML=(c.data||[]).map(x=>`
+<div class="admin-item">
+<span>${safe(x.name)}</span>
+<div class="admin-actions">
+<button class="secondary" onclick="editChannel('${x.id}')">Hariri</button>
+<button class="danger" onclick="deleteChannel('${x.id}')">Futa</button>
+</div>
+</div>`).join("");
+
+el("adminNews").innerHTML=(n.data||[]).map(x=>`
+<div class="admin-item">
+<span>${safe(x.title)}</span>
+<div class="admin-actions">
+<button class="secondary" onclick="editNews('${x.id}')">Hariri</button>
+<button class="danger" onclick="deleteNews('${x.id}')">Futa</button>
+</div>
+</div>`).join("");
+}
+
+// STARTUP
 
 async function startApp(){
- if(!window.supabase){
-  message("Supabase library haijapakia. Angalia internet.");
-  return;
- }
+if(!window.supabase){
+message("Supabase library haijapakia. Angalia internet.");
+return;
+}
 
- const {data:{session}}=await db.auth.getSession();
+const {data:{session},error}=await db.auth.getSession();
 
- if(session){
-  await loadProfile();
- }
+if(error)console.error(error);
 
- updateAccount();
- await loadAll();
+if(session)await loadProfile();
 
- db.auth.onAuthStateChange(async(event,session)=>{
-  if(event==="SIGNED_IN"||event==="TOKEN_REFRESHED"){
-   await loadProfile();
-   await loadAll();
-  }
+updateAccount();
+await loadAll();
 
-  if(event==="SIGNED_OUT"){
-   currentUser=null;
-   isAdmin=false;
-   updateAccount();
-   showSection("home");
-  }
- });
+db.auth.onAuthStateChange(async(event,session)=>{
+if(event==="SIGNED_IN"||event==="TOKEN_REFRESHED"){
+await loadProfile();
+await loadAll();
+}
 
+if(event==="SIGNED_OUT"){
+currentUser=null;
+isAdmin=false;
+updateAccount();
+showSection("home");
+}
+});
 }
 
 startApp();
-
 </script>
+
 </body>
 </html>
