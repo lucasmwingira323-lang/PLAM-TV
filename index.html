@@ -6,64 +6,36 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#080d18">
 <title>PLAM TV</title>
-
 <style>
-:root{
---bg:#080d18;--panel:#111b2c;--green:#00c878;
---white:#fff;--muted:#a6b1c2;--red:#e53935
-}
+:root{--bg:#080d18;--panel:#111b2c;--green:#00c878;--white:#fff;--muted:#a6b1c2;--red:#e53935}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:white;font-family:Arial,sans-serif}
-header{
-background:#101a2a;padding:13px 5%;display:flex;
-align-items:center;justify-content:space-between;
-gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:10
-}
+header{background:#101a2a;padding:13px 5%;display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;position:sticky;top:0;z-index:10}
 .logo{font-size:25px;font-weight:bold;color:var(--green)}
 .logo span{color:white}
 nav{display:flex;gap:8px;overflow-x:auto;width:100%;order:3}
 nav button{background:none;border:0;color:white;padding:10px;white-space:nowrap}
 nav button:hover{color:var(--green)}
 button{cursor:pointer}
-.primary,.account{
-background:var(--green);color:#002616;border:0;
-padding:12px 16px;border-radius:6px;font-weight:bold
-}
-.secondary{background:#28364b;color:white;border:0;padding:11px 15px;border-radius:6px}
+.primary,.account{background:var(--green);color:#002616;border:0;padding:12px 16px;border-radius:6px;font-weight:bold}
+.secondary{background:#28364b;color:white;border:0;padding:11px 15px;border-radius:5px}
 .danger{background:var(--red);color:white;border:0;padding:9px;border-radius:5px}
 .hidden{display:none!important}
 section{padding:25px 5%}
 #status{padding:10px 5%;color:var(--green);font-size:13px}
-
-/* HERO */
-.hero{
-min-height:440px;padding:65px 7%;display:flex;
-align-items:center;background:
-linear-gradient(90deg,#080d18 0%,rgba(8,13,24,.85) 35%,rgba(8,13,24,.12) 100%),
-linear-gradient(0deg,#080d18,transparent 45%),
-url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1400') center/cover;
-}
+.hero{min-height:440px;padding:65px 7%;display:flex;align-items:center;background:linear-gradient(90deg,#080d18 0%,rgba(8,13,24,.85) 35%,rgba(8,13,24,.12) 100%),linear-gradient(0deg,#080d18,transparent 45%),url('https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1400') center/cover}
 .hero-content{max-width:580px}
 .hero h1{font-size:43px;margin:12px 0}
 .hero p{max-width:500px;line-height:1.7;color:#d4dbe5}
 .hero-tag{color:var(--green);font-weight:bold;letter-spacing:2px}
 .hero-buttons{display:flex;gap:10px;flex-wrap:wrap;margin-top:20px}
 .section-title{font-size:21px;margin-bottom:17px}
-.row-scroll{
-display:flex;gap:15px;overflow-x:auto;
-padding:5px 2px 18px;scrollbar-width:thin
-}
+.row-scroll{display:flex;gap:15px;overflow-x:auto;padding:5px 2px 18px;scrollbar-width:thin}
 .row-scroll .card{flex:0 0 175px}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(155px,1fr));gap:16px}
-.card{
-background:var(--panel);border-radius:9px;overflow:hidden;
-cursor:pointer;transition:transform .2s;position:relative
-}
-.card:hover{transform:scale(1.035)}
-.card img{
-width:100%;height:190px;object-fit:cover;
-background:#202c40;display:block
-}
+.card{background:var(--panel);border-radius:9px;overflow:hidden;cursor:pointer;transition:transform .2s;position:relative}
+.card:hover{transform:scale(1.025)}
+.card img{width:100%;height:190px;object-fit:cover;background:#202c40;display:block}
 .card-info{padding:12px}
 .card-info h3{font-size:15px;margin:0 0 8px}
 .card-info p{font-size:12px;color:var(--muted)}
@@ -72,25 +44,14 @@ background:#202c40;display:block
 .progress-fill{height:100%;background:var(--green)}
 .continue-card{flex:0 0 210px!important}
 .continue-card img{height:125px}
-
-/* MODALS */
-.player,.login,.details{
-display:none;position:fixed;inset:0;z-index:30;background:#000e;
-align-items:center;justify-content:center;padding:12px;overflow:auto
-}
-.player-box,.login-box,.details-box{
-background:var(--panel);width:100%;max-width:850px;
-padding:18px;border-radius:10px;max-height:95vh;overflow:auto
-}
+.player,.login,.details{display:none;position:fixed;inset:0;z-index:30;background:#000e;align-items:center;justify-content:center;padding:12px;overflow:auto}
+.player-box,.login-box,.details-box{background:var(--panel);width:100%;max-width:850px;padding:18px;border-radius:10px;max-height:95vh;overflow:auto}
 .login-box{max-width:420px}
 .details-box{max-width:700px}
 .details-box img{width:100%;max-height:320px;object-fit:cover;border-radius:8px}
 .player video{width:100%;max-height:65vh;background:black}
 .close{float:right;background:#d32f2f;color:white;border:0;padding:9px}
-input,textarea,select{
-width:100%;padding:12px;margin:7px 0;background:#202c40;
-border:1px solid #34435a;border-radius:6px;color:white
-}
+input,textarea,select{width:100%;padding:12px;margin:7px 0;background:#202c40;border:1px solid #34435a;border-radius:6px;color:white}
 input[type=file]{background:#111b2c}
 textarea{min-height:75px}
 .form-box{background:var(--panel);padding:17px;border-radius:9px;margin:15px 0}
@@ -98,12 +59,8 @@ textarea{min-height:75px}
 .form-row{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .notice{background:#18283b;padding:12px;border-radius:7px;margin:12px 0}
 #playerError{color:#ffb4ab}
-.admin-item{
-background:var(--panel);padding:12px;margin:8px 0;
-border-radius:7px;display:flex;justify-content:space-between;
-align-items:center;gap:10px;flex-wrap:wrap
-}
-.admin-actions{display:flex;gap:7px}
+.admin-item{background:var(--panel);padding:12px;margin:8px 0;border-radius:7px;display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap}
+.admin-actions{display:flex;gap:7px;flex-wrap:wrap}
 .empty{background:var(--panel);padding:15px;color:var(--muted)}
 .muted{color:var(--muted)}
 .volume-control{display:flex;align-items:center;gap:10px}
@@ -119,7 +76,6 @@ footer{background:#101a2a;padding:30px;text-align:center;color:var(--muted)}
 }
 </style>
 </head>
-
 <body>
 
 <header>
@@ -139,9 +95,7 @@ footer{background:#101a2a;padding:30px;text-align:center;color:var(--muted)}
 
 <div id="status">PLAM TV | Karibu kwenye burudani yako.</div>
 
-<!-- HOME -->
 <div id="home">
-
 <div class="hero" id="hero">
 <div class="hero-content">
 <div class="hero-tag">PLAM TV ORIGINAL</div>
@@ -158,17 +112,14 @@ footer{background:#101a2a;padding:30px;text-align:center;color:var(--muted)}
 <h2 class="section-title">▶ Endelea Kutazama</h2>
 <div class="row-scroll" id="continueGrid"></div>
 </section>
-
 <section>
 <h2 class="section-title">🔥 Zilizochaguliwa kwa ajili yako</h2>
 <div class="row-scroll" id="featured"></div>
 </section>
-
 <section>
 <h2 class="section-title">🎬 Filamu na Video Mpya</h2>
 <div class="row-scroll" id="latestGrid"></div>
 </section>
-
 </div>
 
 <section id="live" class="hidden"><h2>📡 Live TV</h2><div class="grid" id="liveGrid"></div></section>
@@ -185,7 +136,6 @@ footer{background:#101a2a;padding:30px;text-align:center;color:var(--muted)}
 <div class="grid" id="searchResults"></div>
 </section>
 
-<!-- ADMIN -->
 <section id="admin" class="hidden">
 <h2>⚙️ PLAM TV ADMIN DASHBOARD</h2>
 <div class="notice">Umeingia kama Admin. Simamia maudhui ya PLAM TV.</div>
@@ -206,10 +156,7 @@ footer{background:#101a2a;padding:30px;text-align:center;color:var(--muted)}
 <textarea id="videoDescription" placeholder="Maelezo ya video"></textarea>
 <div class="form-row">
 <select id="videoCategory"></select>
-<select id="videoAccess">
-<option value="free">Bure</option>
-<option value="premium">Premium</option>
-</select>
+<select id="videoAccess"><option value="free">Bure</option><option value="premium">Premium</option></select>
 </div>
 <label>🖼️ Chagua picha kutoka Gallery</label>
 <input type="file" id="imageFile" accept="image/jpeg,image/png,image/webp,image/gif">
@@ -227,14 +174,20 @@ footer{background:#101a2a;padding:30px;text-align:center;color:var(--muted)}
 </div>
 
 <div class="form-box">
-<h3>📡 Ongeza TV Channel</h3>
-<input id="channelName" placeholder="Jina la channel">
-<input id="channelLogo" placeholder="Logo URL">
-<input id="channelStream" placeholder="Stream URL">
-<textarea id="channelDescription" placeholder="Maelezo"></textarea>
+<h3 id="channelFormTitle">📡 Ongeza TV Channel</h3>
+<input type="hidden" id="channelId">
+<label>Jina la channel</label>
+<input id="channelName" placeholder="Mfano: TBC">
+<label>Logo URL</label>
+<input id="channelLogo" placeholder="https://...">
+<label>Stream URL (MP4 au M3U8)</label>
+<input id="channelStream" placeholder="Weka Stream URL rasmi yenye ruhusa">
+<textarea id="channelDescription" placeholder="Maelezo ya channel"></textarea>
 <select id="channelAccess"><option value="free">Bure</option><option value="premium">Premium</option></select>
-<label><input type="checkbox" id="channelActive" style="width:auto"> Ionyeshe kwa watazamaji</label>
-<button class="primary" onclick="saveChannel()">HIFADHI CHANNEL</button>
+<label><input type="checkbox" id="channelActive" style="width:auto" checked> Ionyeshe kwa watazamaji</label>
+<br><br>
+<button class="primary" id="saveChannelBtn" onclick="saveChannel()">HIFADHI CHANNEL</button>
+<button class="secondary" onclick="clearChannelForm()">SAFISHA</button>
 </div>
 
 <div class="form-box">
@@ -253,7 +206,6 @@ footer{background:#101a2a;padding:30px;text-align:center;color:var(--muted)}
 <button class="secondary" onclick="logoutUser()">LOGOUT</button>
 </section>
 
-<!-- DETAILS -->
 <div class="details" id="details">
 <div class="details-box">
 <button class="close" onclick="closeDetails()">CLOSE ✕</button>
@@ -265,7 +217,6 @@ footer{background:#101a2a;padding:30px;text-align:center;color:var(--muted)}
 </div>
 </div>
 
-<!-- PLAYER -->
 <div class="player" id="player">
 <div class="player-box">
 <button class="close" onclick="closePlayer()">CLOSE ✕</button>
@@ -285,7 +236,6 @@ footer{background:#101a2a;padding:30px;text-align:center;color:var(--muted)}
 </div>
 </div>
 
-<!-- LOGIN -->
 <div class="login" id="login">
 <div class="login-box">
 <button class="close" onclick="closeLogin()">CLOSE ✕</button>
@@ -316,7 +266,6 @@ footer{background:#101a2a;padding:30px;text-align:center;color:var(--muted)}
 
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="https://cdn.jsdelivr.net/npm/hls.js@latest"></script>
-
 <script>
 const SUPABASE_URL="https://iwjzrsbjiifeddhkmgvk.supabase.co";
 const SUPABASE_KEY="sb_publishable_BULAdVuWLyzhNZnazP6eYw_rUI3YR87";
@@ -325,39 +274,27 @@ const db=window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 let currentUser=null,isAdmin=false;
 let videos=[],channels=[],news=[],categories=[];
 let hlsPlayer=null,currentMediaUrl="",currentVideo=null;
-let adminVideoCache=[];
+let adminVideoCache=[],adminChannelCache=[];
 
 function el(id){return document.getElementById(id)}
 function safe(v){
-return String(v??"").replace(/[&<>"']/g,c=>({
-"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
-}[c]))
+return String(v??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]))
 }
 function message(t){el("status").textContent=t}
 
 function showSection(id){
-["home","live","movies","series","sports","news","music","channels","admin"]
-.forEach(s=>el(s).classList.toggle("hidden",s!==id));
+["home","live","movies","series","sports","news","music","channels","admin"].forEach(s=>el(s).classList.toggle("hidden",s!==id));
 el("searchSection").classList.toggle("hidden",id==="admin");
 window.scrollTo({top:0,behavior:"smooth"});
 }
 
 function openLogin(){el("login").style.display="flex";showLogin()}
 function closeLogin(){el("login").style.display="none"}
-function showLogin(){
-el("loginForm").classList.remove("hidden");
-el("registerForm").classList.add("hidden");
-el("authMessage").textContent=""
-}
-function showRegister(){
-el("loginForm").classList.add("hidden");
-el("registerForm").classList.remove("hidden")
-}
+function showLogin(){el("loginForm").classList.remove("hidden");el("registerForm").classList.add("hidden");el("authMessage").textContent=""}
+function showRegister(){el("loginForm").classList.add("hidden");el("registerForm").classList.remove("hidden")}
 
 async function registerUser(){
-const name=el("registerName").value.trim();
-const email=el("registerEmail").value.trim();
-const password=el("registerPassword").value;
+const name=el("registerName").value.trim(),email=el("registerEmail").value.trim(),password=el("registerPassword").value;
 if(!name||!email||password.length<6)return alert("Jaza taarifa zote. Password iwe angalau herufi 6.");
 el("authMessage").textContent="Inasajili...";
 const {data,error}=await db.auth.signUp({email,password,options:{data:{full_name:name}}});
@@ -365,21 +302,18 @@ el("authMessage").textContent=error?error.message:(data.session?"Usajili umefani
 }
 
 async function loginUser(){
-const email=el("loginEmail").value.trim();
-const password=el("loginPassword").value;
+const email=el("loginEmail").value.trim(),password=el("loginPassword").value;
 if(!email||!password)return alert("Weka email na password.");
 el("authMessage").textContent="Inaingia...";
 const {error}=await db.auth.signInWithPassword({email,password});
 if(error){el("authMessage").textContent=error.message;return}
-closeLogin();
-await loadProfile();await loadAll()
+closeLogin();await loadProfile();await loadAll();
+if(isAdmin){showSection("admin");await loadAdmin()}
 }
 
 async function logoutUser(){
 await db.auth.signOut();
-currentUser=null;isAdmin=false;
-updateAccount();showSection("home");await loadAll();
-message("Umetoka kwenye akaunti.")
+currentUser=null;isAdmin=false;updateAccount();showSection("home");await loadAll();message("Umetoka kwenye akaunti.")
 }
 
 async function loadProfile(){
@@ -411,20 +345,18 @@ async function loadCategories(){
 const {data,error}=await db.from("categories").select("*").eq("active",true).order("name");
 if(error){console.error(error);return}
 categories=data||[];
-el("videoCategory").innerHTML='<option value="">Chagua Category</option>'+
-categories.map(c=>`<option value="${safe(c.id)}">${safe(c.name)}</option>`).join("")
+el("videoCategory").innerHTML='<option value="">Chagua Category</option>'+categories.map(c=>`<option value="${safe(c.id)}">${safe(c.name)}</option>`).join("")
 }
 
 async function loadVideos(){
 const {data,error}=await db.from("videos").select("*,categories(name)").eq("published",true).order("created_at",{ascending:false});
 if(error){console.error(error);message("Tatizo la video: "+error.message);return}
-videos=data||[];
-renderVideos()
+videos=data||[];renderVideos()
 }
 
 async function loadChannels(){
 const {data,error}=await db.from("channels").select("*").eq("active",true).order("name");
-if(error){console.error(error);return}
+if(error){console.error(error);message("Tatizo la channels: "+error.message);return}
 channels=data||[];renderChannels()
 }
 
@@ -439,281 +371,157 @@ img.onerror=null;
 img.src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=500"
 }
 
-/* HERO */
 function renderHero(){
-const v=videos[0];
-if(!v)return;
+const v=videos[0];if(!v)return;
 el("heroTitle").textContent=v.title;
 el("heroDescription").textContent=v.description||"Tazama burudani hii kupitia PLAM TV.";
 const img=v.thumbnail_url||"https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=1400";
-el("hero").style.backgroundImage=
-`linear-gradient(90deg,#080d18 0%,rgba(8,13,24,.85) 35%,rgba(8,13,24,.12) 100%),linear-gradient(0deg,#080d18,transparent 45%),url("${img}")`;
+el("hero").style.backgroundImage=`linear-gradient(90deg,#080d18 0%,rgba(8,13,24,.85) 35%,rgba(8,13,24,.12) 100%),linear-gradient(0deg,#080d18,transparent 45%),url("${img}")`;
 el("heroPlay").onclick=()=>playVideo(v.id);
 el("heroMore").onclick=()=>showDetails(v.id)
 }
 
-/* WATCH HISTORY */
 function getWatchHistory(){
-try{return JSON.parse(localStorage.getItem("plam_tv_watch_history")||"{}")}
-catch(e){return {}}
+try{return JSON.parse(localStorage.getItem("plam_tv_watch_history")||"{}")}catch(e){return {}}
 }
 
 function saveWatchProgress(video,time,duration){
 if(!video||!duration||!isFinite(duration))return;
 const history=getWatchHistory();
-if(time>=duration-10){
-delete history[video.id]
-}else{
-history[video.id]={
-time:time,duration:duration,updated:Date.now()
-}
-}
+if(time>=duration-10)delete history[video.id];
+else history[video.id]={time,duration,updated:Date.now()};
 localStorage.setItem("plam_tv_watch_history",JSON.stringify(history))
 }
 
 function renderContinue(){
 const history=getWatchHistory();
-const items=Object.entries(history)
-.sort((a,b)=>b[1].updated-a[1].updated)
-.filter(([id])=>videos.some(v=>v.id===id));
-
-if(!items.length){
-el("continueSection").classList.add("hidden");
-return
-}
+const items=Object.entries(history).sort((a,b)=>b[1].updated-a[1].updated).filter(([id])=>videos.some(v=>v.id===id));
+if(!items.length){el("continueSection").classList.add("hidden");return}
 el("continueSection").classList.remove("hidden");
 el("continueGrid").innerHTML=items.map(([id,p])=>{
-const v=videos.find(x=>x.id===id);
-const image=v.thumbnail_url||"https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=500";
+const v=videos.find(x=>x.id===id),image=v.thumbnail_url||"https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=500";
 const percent=Math.min(100,Math.round(p.time/p.duration*100));
-return `<div class="card continue-card" onclick="playVideo('${safe(v.id)}')">
-<img src="${safe(image)}" onerror="imageFallback(this)">
-<div class="card-info">
-<h3>${safe(v.title)}</h3>
-<p>Endelea kutazama • ${percent}%</p>
-<div class="progress-track"><div class="progress-fill" style="width:${percent}%"></div></div>
-</div></div>`
+return `<div class="card continue-card" onclick="playVideo('${safe(v.id)}')"><img src="${safe(image)}" onerror="imageFallback(this)"><div class="card-info"><h3>${safe(v.title)}</h3><p>Endelea kutazama • ${percent}%</p><div class="progress-track"><div class="progress-fill" style="width:${percent}%"></div></div></div></div>`
 }).join("")
 }
 
 function videoCard(v){
 const image=v.thumbnail_url||"https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=500";
-return `<div class="card" onclick="showDetails('${safe(v.id)}')">
-<img src="${safe(image)}" alt="${safe(v.title)}" onerror="imageFallback(this)">
-<div class="card-info">
-<h3>${safe(v.title)}</h3>
-<p>${safe(v.categories?.name||"VIDEO")}</p>
-<span class="badge">${v.access_type==="premium"?"PREMIUM":"BURE"}</span>
-</div></div>`
+return `<div class="card" onclick="showDetails('${safe(v.id)}')"><img src="${safe(image)}" alt="${safe(v.title)}" onerror="imageFallback(this)"><div class="card-info"><h3>${safe(v.title)}</h3><p>${safe(v.categories?.name||"VIDEO")}</p><span class="badge">${v.access_type==="premium"?"PREMIUM":"BURE"}</span></div></div>`
 }
 
 function renderVideos(){
-renderHero();
-renderContinue();
-
-el("featured").innerHTML=videos.length?
-videos.slice(0,12).map(videoCard).join(""):'<p class="empty">Bado hakuna video zilizochapishwa.</p>';
-
-el("latestGrid").innerHTML=videos.length?
-videos.slice(0,12).map(videoCard).join(""):'<p class="empty">Hakuna video mpya.</p>';
-
-const groups={
-movies:["movie","movies","sinema","filamu"],
-series:["series","tamthilia"],
-sports:["sport","sports","mpira","michezo"],
-music:["music","muziki"]
-};
+renderHero();renderContinue();
+el("featured").innerHTML=videos.length?videos.slice(0,12).map(videoCard).join(""):'<p class="empty">Bado hakuna video zilizochapishwa.</p>';
+el("latestGrid").innerHTML=videos.length?videos.slice(0,12).map(videoCard).join(""):'<p class="empty">Hakuna video mpya.</p>';
+const groups={movies:["movie","movies","sinema","filamu"],series:["series","tamthilia"],sports:["sport","sports","mpira","michezo"],music:["music","muziki"]};
 const targets={movies:"moviesGrid",series:"seriesGrid",sports:"sportsGrid",music:"musicGrid"};
-
 Object.keys(groups).forEach(g=>{
 const list=videos.filter(v=>groups[g].some(w=>(v.categories?.name||"").toLowerCase().includes(w)));
-el(targets[g]).innerHTML=list.length?
-list.map(videoCard).join(""):'<p class="empty">Hakuna maudhui yaliyopatikana.</p>'
+el(targets[g]).innerHTML=list.length?list.map(videoCard).join(""):'<p class="empty">Hakuna maudhui yaliyopatikana.</p>'
 })
 }
 
-/* DETAILS */
 function showDetails(id){
-const v=videos.find(x=>x.id===id);
-if(!v)return;
+const v=videos.find(x=>x.id===id);if(!v)return;
 currentVideo=v;
 el("detailsTitle").textContent=v.title;
 el("detailsDescription").textContent=v.description||"Hakuna maelezo ya video hii.";
 el("detailsCategory").textContent=(v.categories?.name||"VIDEO")+" • "+(v.access_type==="premium"?"PREMIUM":"BURE");
 el("detailsImage").src=v.thumbnail_url||"https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=700";
 el("detailsImage").onerror=function(){imageFallback(this)};
-el("detailsPlay").onclick=()=>{
-closeDetails();playVideo(v.id)
-};
+el("detailsPlay").onclick=()=>{closeDetails();playVideo(v.id)};
 el("details").style.display="flex"
 }
 function closeDetails(){el("details").style.display="none"}
 
-/* PLAYER */
 function stopCurrentMedia(){
-const v=el("video");
-v.pause();
+const v=el("video");v.pause();
 if(hlsPlayer){hlsPlayer.destroy();hlsPlayer=null}
 v.removeAttribute("src");v.load();currentMediaUrl=""
 }
 
 function preparePlayer(){
 stopCurrentMedia();
-const v=el("video");
-v.muted=false;v.defaultMuted=false;v.volume=1;
-el("volume").value=1;
-el("volumeValue").textContent="100%";
-el("playerError").textContent=""
+const v=el("video");v.muted=false;v.defaultMuted=false;v.volume=1;
+el("volume").value=1;el("volumeValue").textContent="100%";el("playerError").textContent=""
 }
 
 function startMedia(url){
-const v=el("video");
-currentMediaUrl=url;
-v.muted=false;
-v.volume=Number(el("volume").value||1);
-v.onerror=()=>el("playerError").textContent="Video haikuweza kuchezwa. Hakikisha URL ni sahihi na video ina ruhusa ya kuchezwa.";
-
+const v=el("video");currentMediaUrl=url;v.muted=false;v.volume=Number(el("volume").value||1);
+v.onerror=()=>el("playerError").textContent="Video haikuweza kuchezwa. Hakikisha URL ni sahihi na chanzo kinaruhusu kucheza.";
 if(/\.m3u8($|\?)/i.test(url)){
 if(window.Hls&&Hls.isSupported()){
 hlsPlayer=new Hls();
-hlsPlayer.on(Hls.Events.ERROR,(e,d)=>{
-if(d.fatal)el("playerError").textContent="Tatizo la HLS stream: "+d.details
-});
-hlsPlayer.loadSource(url);
-hlsPlayer.attachMedia(v)
-}else if(v.canPlayType("application/vnd.apple.mpegurl")){
-v.src=url
-}else{
-el("playerError").textContent="Kifaa hiki hakiwezi kucheza HLS."
-}
-}else{
-v.src=url
-}
+hlsPlayer.on(Hls.Events.ERROR,(e,d)=>{if(d.fatal)el("playerError").textContent="Tatizo la HLS stream: "+d.details});
+hlsPlayer.loadSource(url);hlsPlayer.attachMedia(v)
+}else if(v.canPlayType("application/vnd.apple.mpegurl")){v.src=url}
+else{el("playerError").textContent="Kifaa hiki hakiwezi kucheza HLS."}
+}else{v.src=url}
 }
 
 async function playWithSound(){
-const v=el("video");
-if(!currentMediaUrl)return;
-v.muted=false;
-v.volume=Number(el("volume").value||1);
-try{
-await v.play();
-el("playerError").textContent="Video inacheza. Sauti imewashwa."
-}catch(e){
-el("playerError").textContent="Imeshindikana kucheza. Bonyeza tena au kagua video URL."
+const v=el("video");if(!currentMediaUrl)return;
+v.muted=false;v.volume=Number(el("volume").value||1);
+try{await v.play();el("playerError").textContent="Video inacheza. Sauti imewashwa."}
+catch(e){el("playerError").textContent="Imeshindikana kucheza. Bonyeza tena au kagua video URL."}
 }
-}
-
-function toggleSound(){
-const v=el("video");
-v.muted=!v.muted;
-el("playerError").textContent=v.muted?"Sauti imezimwa.":"Sauti imewashwa."
-}
-
-function changeVolume(value){
-const v=el("video");
-v.volume=Number(value);
-v.muted=Number(value)===0;
-el("volumeValue").textContent=Math.round(value*100)+"%"
-}
+function toggleSound(){const v=el("video");v.muted=!v.muted;el("playerError").textContent=v.muted?"Sauti imezimwa.":"Sauti imewashwa."}
+function changeVolume(value){const v=el("video");v.volume=Number(value);v.muted=Number(value)===0;el("volumeValue").textContent=Math.round(value*100)+"%"}
 
 function playVideo(id){
-const v=videos.find(x=>x.id===id);
-if(!v)return;
+const v=videos.find(x=>x.id===id);if(!v)return;
 if(v.access_type==="premium"&&!isAdmin)return alert("Video hii ni ya Premium.");
 if(!v.video_url)return alert("Video hii haina video link.");
-
-currentVideo=v;
-el("playerTitle").textContent=v.title;
-el("playerDescription").textContent=v.description||"";
-el("player").style.display="flex";
-preparePlayer();
-startMedia(v.video_url);
-
-const history=getWatchHistory();
-const saved=history[v.id];
-const player=el("video");
-
-player.onloadedmetadata=()=>{
-if(saved&&saved.time>0&&saved.time<player.duration-10){
-player.currentTime=saved.time;
-el("playerError").textContent="Umeendelea pale ulipoishia."
-}
-};
-
-player.ontimeupdate=()=>{
-if(player.duration>0){
-saveWatchProgress(v,player.currentTime,player.duration)
-}
-}
+currentVideo=v;el("playerTitle").textContent=v.title;el("playerDescription").textContent=v.description||"";
+el("player").style.display="flex";preparePlayer();startMedia(v.video_url);
+const history=getWatchHistory(),saved=history[v.id],player=el("video");
+player.onloadedmetadata=()=>{if(saved&&saved.time>0&&saved.time<player.duration-10){player.currentTime=saved.time;el("playerError").textContent="Umeendelea pale ulipoishia."}};
+player.ontimeupdate=()=>{if(player.duration>0)saveWatchProgress(v,player.currentTime,player.duration)}
 }
 
-function playHero(){
-if(videos.length)playVideo(videos[0].id);
-else showSection("movies")
-}
-
+function playHero(){if(videos.length)playVideo(videos[0].id);else showSection("movies")}
 function closePlayer(){
 const v=el("video");
-if(currentVideo&&v.duration>0){
-saveWatchProgress(currentVideo,v.currentTime,v.duration)
-}
-stopCurrentMedia();
-el("player").style.display="none";
-renderContinue()
+if(currentVideo&&v.duration>0)saveWatchProgress(currentVideo,v.currentTime,v.duration);
+stopCurrentMedia();el("player").style.display="none";renderContinue()
 }
 
 function renderChannels(){
-const html=channels.map(c=>`
-<div class="card" onclick="playChannel('${safe(c.id)}')">
-<img src="${safe(c.logo_url||'https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=500')}" onerror="imageFallback(this)">
-<div class="card-info"><h3>${safe(c.name)}</h3><p>LIVE TV</p></div>
-</div>`).join("");
-el("liveGrid").innerHTML=html||'<p class="empty">Hakuna channel.</p>';
-el("channelsGrid").innerHTML=html||'<p class="empty">Hakuna channel.</p>'
+const html=channels.map(c=>`<div class="card" onclick="playChannel('${safe(c.id)}')"><img src="${safe(c.logo_url||'https://images.unsplash.com/photo-1593359677879-a4bb92f829d1?w=500')}" onerror="imageFallback(this)"><div class="card-info"><h3>${safe(c.name)}</h3><p>📡 LIVE TV</p><span class="badge">${c.access_type==="premium"?"PREMIUM":"BURE"}</span></div></div>`).join("");
+el("liveGrid").innerHTML=html||'<p class="empty">Hakuna channel zinazopatikana kwa sasa.</p>';
+el("channelsGrid").innerHTML=html||'<p class="empty">Hakuna channel zinazopatikana kwa sasa.</p>'
 }
 
 function playChannel(id){
-const c=channels.find(x=>x.id===id);
-if(!c)return;
+const c=channels.find(x=>x.id===id);if(!c)return;
 if(c.access_type==="premium"&&!isAdmin)return alert("Channel hii ni Premium.");
-if(!c.stream_url)return alert("Hakuna stream URL.");
-currentVideo=null;
-el("playerTitle").textContent="LIVE: "+c.name;
-el("playerDescription").textContent=c.description||"";
-el("player").style.display="flex";
-preparePlayer();
-startMedia(c.stream_url)
+if(!c.stream_url)return alert("Channel hii bado haina Stream URL. Admin anatakiwa kuweka kiungo rasmi cha matangazo.");
+currentVideo=null;el("playerTitle").textContent="LIVE: "+c.name;el("playerDescription").textContent=c.description||"";
+el("player").style.display="flex";preparePlayer();startMedia(c.stream_url)
 }
 
 function renderNews(){
-el("newsGrid").innerHTML=news.map(n=>`
-<div class="card" onclick="alert('${safe(n.content||"").replace(/'/g,"\\'")}')">
-<img src="${safe(n.image_url||'https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=500')}" onerror="imageFallback(this)">
-<div class="card-info"><h3>${safe(n.title)}</h3><p>${safe(n.category||"Habari")}</p></div>
-</div>`).join("")||'<p class="empty">Hakuna habari.</p>'
+el("newsGrid").innerHTML=news.map(n=>`<div class="card" onclick="showNewsDetails('${safe(n.id)}')"><img src="${safe(n.image_url||'https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=500')}" onerror="imageFallback(this)"><div class="card-info"><h3>${safe(n.title)}</h3><p>${safe(n.category||"Habari")}</p></div></div>`).join("")||'<p class="empty">Hakuna habari.</p>'
+}
+function showNewsDetails(id){
+const n=news.find(x=>x.id===id);if(!n)return;
+alert(n.title+"\n\n"+(n.content||""))
 }
 
 function searchContent(){
 const q=el("search").value.toLowerCase().trim();
-const found=videos.filter(v=>
-(v.title||"").toLowerCase().includes(q)||
-(v.categories?.name||"").toLowerCase().includes(q)
-);
+const found=videos.filter(v=>(v.title||"").toLowerCase().includes(q)||(v.categories?.name||"").toLowerCase().includes(q));
 el("searchResults").innerHTML=found.map(videoCard).join("")
 }
 
-/* STORAGE */
 async function uploadMedia(file,bucket){
 if(!file)return null;
 if(!currentUser||!isAdmin)throw new Error("Admin pekee ndiye anayeruhusiwa kupakia.");
 const safeName=file.name.replace(/[^a-zA-Z0-9._-]/g,"_");
 const path=Date.now()+"_"+crypto.randomUUID()+"_"+safeName;
 el("uploadStatus").textContent="Inapakia: "+file.name;
-
-const {error}=await db.storage.from(bucket).upload(path,file,{
-cacheControl:"3600",upsert:false,contentType:file.type
-});
+const {error}=await db.storage.from(bucket).upload(path,file,{cacheControl:"3600",upsert:false,contentType:file.type});
 if(error)throw error;
 const {data}=db.storage.from(bucket).getPublicUrl(path);
 return data.publicUrl
@@ -721,84 +529,38 @@ return data.publicUrl
 
 function clearVideoForm(){
 ["videoId","videoTitle","videoDescription","videoImage","videoUrl"].forEach(id=>el(id).value="");
-el("imageFile").value="";
-el("videoFile").value="";
-el("videoCategory").value="";
-el("videoAccess").value="free";
-el("videoPublished").checked=true;
+el("imageFile").value="";el("videoFile").value="";el("videoCategory").value="";
+el("videoAccess").value="free";el("videoPublished").checked=true;
 el("videoFormTitle").textContent="🎬 Ongeza Video / Sinema";
 el("uploadStatus").textContent="Chagua picha na video unazotaka kupakia."
 }
 
 async function saveVideo(){
 if(!isAdmin)return alert("Admin pekee.");
-const id=el("videoId").value;
-const title=el("videoTitle").value.trim();
-const category_id=el("videoCategory").value;
+const id=el("videoId").value,title=el("videoTitle").value.trim(),category_id=el("videoCategory").value;
 if(!title||!category_id)return alert("Weka jina la video na category.");
-
-const btn=el("saveVideoBtn");
-btn.disabled=true;btn.textContent="INAPAKIA...";
-
+const btn=el("saveVideoBtn");btn.disabled=true;btn.textContent="INAPAKIA...";
 try{
-let imageUrl=el("videoImage").value.trim()||null;
-let videoUrl=el("videoUrl").value.trim()||null;
-const imageFile=el("imageFile").files[0];
-const videoFile=el("videoFile").files[0];
-
-if(imageFile){
-if(!imageFile.type.startsWith("image/"))throw new Error("Faili ulilochagua si picha.");
-if(imageFile.size>10*1024*1024)throw new Error("Picha isizidi MB 10.");
-imageUrl=await uploadMedia(imageFile,"plam-tv-images")
-}
-
-if(videoFile){
-if(!videoFile.type.startsWith("video/"))throw new Error("Faili ulilochagua si video.");
-if(videoFile.size>500*1024*1024)throw new Error("Video imezidi MB 500.");
-videoUrl=await uploadMedia(videoFile,"plam-tv-videos")
-}
-
+let imageUrl=el("videoImage").value.trim()||null,videoUrl=el("videoUrl").value.trim()||null;
+const imageFile=el("imageFile").files[0],videoFile=el("videoFile").files[0];
+if(imageFile){if(!imageFile.type.startsWith("image/"))throw new Error("Faili ulilochagua si picha.");if(imageFile.size>10*1024*1024)throw new Error("Picha isizidi MB 10.");imageUrl=await uploadMedia(imageFile,"plam-tv-images")}
+if(videoFile){if(!videoFile.type.startsWith("video/"))throw new Error("Faili ulilochagua si video.");if(videoFile.size>500*1024*1024)throw new Error("Video imezidi MB 500.");videoUrl=await uploadMedia(videoFile,"plam-tv-videos")}
 if(!videoUrl)throw new Error("Chagua video au weka Video URL.");
-
-const payload={
-title,description:el("videoDescription").value,
-category_id,thumbnail_url:imageUrl,video_url:videoUrl,
-access_type:el("videoAccess").value,
-published:el("videoPublished").checked
-};
-
-const result=id?
-await db.from("videos").update(payload).eq("id",id):
-await db.from("videos").insert(payload);
-
+const payload={title,description:el("videoDescription").value,category_id,thumbnail_url:imageUrl,video_url:videoUrl,access_type:el("videoAccess").value,published:el("videoPublished").checked};
+const result=id?await db.from("videos").update(payload).eq("id",id):await db.from("videos").insert(payload);
 if(result.error)throw result.error;
-el("uploadStatus").textContent="Video imehifadhiwa kikamilifu!";
-clearVideoForm();
-await loadVideos();await loadAdmin();
-alert("Video na picha zimehifadhiwa.")
-}catch(error){
-console.error(error);
-el("uploadStatus").textContent="Hitilafu: "+error.message;
-alert("Imeshindikana: "+error.message)
-}finally{
-btn.disabled=false;
-btn.textContent="PAKIA NA HIFADHI VIDEO"
-}
+el("uploadStatus").textContent="Video imehifadhiwa kikamilifu!";clearVideoForm();await loadVideos();await loadAdmin();alert("Video imehifadhiwa.")
+}catch(error){console.error(error);el("uploadStatus").textContent="Hitilafu: "+error.message;alert("Imeshindikana: "+error.message)}
+finally{btn.disabled=false;btn.textContent="PAKIA NA HIFADHI VIDEO"}
 }
 
 function editVideo(id){
-const v=adminVideoCache.find(x=>x.id===id);
-if(!v)return;
-el("videoId").value=v.id;
-el("videoTitle").value=v.title||"";
-el("videoDescription").value=v.description||"";
-el("videoCategory").value=v.category_id||"";
-el("videoAccess").value=v.access_type||"free";
-el("videoImage").value=v.thumbnail_url||"";
-el("videoUrl").value=v.video_url||"";
-el("videoPublished").checked=v.published;
-el("videoFormTitle").textContent="✏️ Hariri Video";
-showSection("admin");
+const v=adminVideoCache.find(x=>x.id===id);if(!v)return;
+el("videoId").value=v.id;el("videoTitle").value=v.title||"";
+el("videoDescription").value=v.description||"";el("videoCategory").value=v.category_id||"";
+el("videoAccess").value=v.access_type||"free";el("videoImage").value=v.thumbnail_url||"";
+el("videoUrl").value=v.video_url||"";el("videoPublished").checked=v.published;
+el("videoFormTitle").textContent="✏️ Hariri Video";showSection("admin");
 window.scrollTo({top:300,behavior:"smooth"})
 }
 
@@ -811,47 +573,95 @@ await loadAll();await loadAdmin()
 
 async function saveCategory(){
 if(!isAdmin)return alert("Admin pekee.");
-const name=el("catName").value.trim();
-if(!name)return alert("Weka jina la category.");
-const {error}=await db.from("categories").insert({
-name,description:el("catDescription").value.trim(),active:true
-});
+const name=el("catName").value.trim();if(!name)return alert("Weka jina la category.");
+const {error}=await db.from("categories").insert({name,description:el("catDescription").value.trim(),active:true});
 if(error)return alert(error.message);
-el("catName").value="";
-el("catDescription").value="";
-await loadCategories();
-alert("Category imehifadhiwa.")
+el("catName").value="";el("catDescription").value="";await loadCategories();alert("Category imehifadhiwa.")
+}
+
+/* CHANNEL MANAGEMENT */
+function clearChannelForm(){
+el("channelId").value="";
+el("channelName").value="";
+el("channelLogo").value="";
+el("channelStream").value="";
+el("channelDescription").value="";
+el("channelAccess").value="free";
+el("channelActive").checked=true;
+el("channelFormTitle").textContent="📡 Ongeza TV Channel";
+el("saveChannelBtn").textContent="HIFADHI CHANNEL"
 }
 
 async function saveChannel(){
 if(!isAdmin)return alert("Admin pekee.");
+const id=el("channelId").value;
 const name=el("channelName").value.trim();
-if(!name)return alert("Weka jina.");
-const {error}=await db.from("channels").insert({
-name,logo_url:el("channelLogo").value.trim()||null,
+if(!name)return alert("Weka jina la channel.");
+
+const payload={
+name,
+logo_url:el("channelLogo").value.trim()||null,
 stream_url:el("channelStream").value.trim()||null,
-description:el("channelDescription").value,
+description:el("channelDescription").value.trim(),
 access_type:el("channelAccess").value,
 active:el("channelActive").checked
-});
-if(error)return alert(error.message);
-await loadChannels();await loadAdmin();
-alert("Channel imehifadhiwa.")
+};
+
+const btn=el("saveChannelBtn");
+btn.disabled=true;btn.textContent="INAHIFADHI...";
+try{
+const result=id
+?await db.from("channels").update(payload).eq("id",id)
+:await db.from("channels").insert(payload);
+if(result.error)throw result.error;
+clearChannelForm();
+await loadChannels();
+await loadAdmin();
+alert(id?"Channel imehaririwa kikamilifu.":"Channel mpya imehifadhiwa.");
+}catch(error){
+console.error(error);
+alert("Imeshindikana kuhifadhi channel: "+error.message);
+}finally{
+btn.disabled=false;
+btn.textContent="HIFADHI CHANNEL"
+}
+}
+
+function editChannel(id){
+const c=adminChannelCache.find(x=>x.id===id);
+if(!c)return;
+el("channelId").value=c.id;
+el("channelName").value=c.name||"";
+el("channelLogo").value=c.logo_url||"";
+el("channelStream").value=c.stream_url||"";
+el("channelDescription").value=c.description||"";
+el("channelAccess").value=c.access_type||"free";
+el("channelActive").checked=!!c.active;
+el("channelFormTitle").textContent="✏️ Hariri Channel: "+c.name;
+el("saveChannelBtn").textContent="HIFADHI MABADILIKO";
+showSection("admin");
+window.scrollTo({top:document.getElementById("channelFormTitle").getBoundingClientRect().top+window.scrollY-100,behavior:"smooth"})
+}
+
+async function deleteChannel(id){
+if(!isAdmin)return alert("Admin pekee.");
+const c=adminChannelCache.find(x=>x.id===id);
+if(!c)return;
+if(!confirm("Una uhakika unataka kufuta channel "+c.name+"?"))return;
+const {error}=await db.from("channels").delete().eq("id",id);
+if(error)return alert("Imeshindikana kufuta: "+error.message);
+clearChannelForm();
+await loadChannels();
+await loadAdmin();
+alert("Channel imefutwa.")
 }
 
 async function saveNews(){
 if(!isAdmin)return alert("Admin pekee.");
-const title=el("newsTitle").value.trim();
-if(!title)return alert("Weka kichwa.");
-const {error}=await db.from("news").insert({
-title,content:el("newsContent").value,
-image_url:el("newsImage").value.trim()||null,
-category:el("newsCategory").value.trim(),
-published:el("newsPublished").checked
-});
+const title=el("newsTitle").value.trim();if(!title)return alert("Weka kichwa.");
+const {error}=await db.from("news").insert({title,content:el("newsContent").value,image_url:el("newsImage").value.trim()||null,category:el("newsCategory").value.trim(),published:el("newsPublished").checked});
 if(error)return alert(error.message);
-await loadNews();await loadAdmin();
-alert("Habari imehifadhiwa.")
+await loadNews();await loadAdmin();alert("Habari imehifadhiwa.")
 }
 
 async function loadAdmin(){
@@ -861,10 +671,9 @@ db.from("videos").select("*").order("created_at",{ascending:false}),
 db.from("channels").select("*").order("created_at",{ascending:false}),
 db.from("news").select("*").order("created_at",{ascending:false})
 ]);
-if(v.error||c.error||n.error){
-console.error(v.error,c.error,n.error);return
-}
+if(v.error||c.error||n.error){console.error(v.error,c.error,n.error);return}
 adminVideoCache=v.data||[];
+adminChannelCache=c.data||[];
 
 el("adminVideos").innerHTML=adminVideoCache.map(x=>`
 <div class="admin-item">
@@ -872,37 +681,39 @@ el("adminVideos").innerHTML=adminVideoCache.map(x=>`
 <div class="admin-actions">
 <button class="secondary" onclick="editVideo('${safe(x.id)}')">Hariri</button>
 <button class="danger" onclick="deleteVideo('${safe(x.id)}')">Futa</button>
-</div></div>`).join("");
+</div></div>`).join("")||'<p class="empty">Hakuna video.</p>';
 
-el("adminChannels").innerHTML=(c.data||[]).map(x=>`
-<div class="admin-item"><span>${safe(x.name)}</span></div>`).join("");
+el("adminChannels").innerHTML=adminChannelCache.map(x=>`
+<div class="admin-item">
+<div>
+<strong>${safe(x.name)}</strong>
+<p class="muted">${x.active?"Inaonekana kwa watazamaji":"Imefichwa"} • ${x.stream_url?"Stream URL imewekwa":"Stream URL haijawekwa"} • ${x.access_type==="premium"?"Premium":"Bure"}</p>
+</div>
+<div class="admin-actions">
+<button class="secondary" onclick="editChannel('${safe(x.id)}')">HARIRI</button>
+<button class="danger" onclick="deleteChannel('${safe(x.id)}')">FUTA</button>
+</div>
+</div>`).join("")||'<p class="empty">Hakuna channel zilizohifadhiwa.</p>';
 
 el("adminNews").innerHTML=(n.data||[]).map(x=>`
-<div class="admin-item"><span>${safe(x.title)}</span></div>`).join("")
+<div class="admin-item"><span>${safe(x.title)}</span></div>`).join("")||'<p class="empty">Hakuna habari.</p>'
 }
 
 async function startApp(){
-if(!window.supabase){
-message("Supabase haijapakia. Angalia internet.");return
-}
+if(!window.supabase){message("Supabase haijapakia. Angalia internet.");return}
 const {data:{session}}=await db.auth.getSession();
 if(session)await loadProfile();
 updateAccount();
 await loadAll();
-
 db.auth.onAuthStateChange((event,session)=>{
 if(event==="SIGNED_IN"||event==="TOKEN_REFRESHED"){
-setTimeout(async()=>{
-await loadProfile();await loadAll()
-},0)
+setTimeout(async()=>{await loadProfile();await loadAll();if(isAdmin)await loadAdmin()},0)
 }
 if(event==="SIGNED_OUT"){
-currentUser=null;isAdmin=false;
-updateAccount();showSection("home")
+currentUser=null;isAdmin=false;updateAccount();showSection("home")
 }
 })
 }
-
 startApp();
 </script>
 </body>
